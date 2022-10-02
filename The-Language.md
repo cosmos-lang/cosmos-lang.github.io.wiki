@@ -1,6 +1,6 @@
-## 1. Statements
+# 1. Statements
 
-## 2. Operators
+# 2. Operators
 
 and/or
 ---
