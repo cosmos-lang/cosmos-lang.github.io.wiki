@@ -69,7 +69,7 @@ Logical and procedural interpretation
 
 Statements may be said to have a logical and a procedural interpretation. The latter describes how our program is _run_ as it's evaluated by an interpreter, aka the machine-based explanation. 
 
-The programmer may determine a statement such as `x=1 and x=2` to be _false_ simply because it's mathematically inconsistent; this is the logical declarative interpretation.
+The programmer may determine a statement such as `x=1 and x=2` to be _false_ simply because it's mathematically inconsistent; this is the logical/declarative interpretation.
 
 _Logic/declarative interpretation_
 
@@ -90,9 +90,9 @@ Let's evaluate `(x=1 or x=2) and x!=1`.
 
 1. x=1 is evaluated.
 2. x!=1 is then evaluated.
-2.1 x=1 doesn't hold.
-3. Therefore, we go back and evaluate x=2. (Backtracking occurs.)
-4. Both x=2 and x!=1 now hold.
+3. (From 2) x=1 doesn't hold.
+4. Therefore, we go back and evaluate x=2. (Backtracking occurs.)
+5. Both x=2 and x!=1 now hold.
 
 ```javascript
 rel p(x)
@@ -102,6 +102,7 @@ rel main()
 	p(x)
 	x!=1
 	io.writeln(x) //2
+main()
 ```
 
 The above code operates on a similar principle. `(x=1 or x=2)` is encoded by `p(x)`. Since `x!=1` holds, the program will print 2.
