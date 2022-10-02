@@ -1,20 +1,13 @@
 # 1. Syntax
 
-|Syntax |Output
---- | --- |
-|`#str`|`size(str)`
-|`t.x`|`table.get(t,x)`
-|`t['x']`|`table.get(t,x)`
-|`t.x:2`|`table.set(t,x,2)`
-|`:f(2)`|functor
-
 |Types | Data
 --- | --- |
-|`String`|`"str"`
-|`Number`|`1, 2.5`
-|`Relation`|`rel(x) true;`
-|`Functor`|`Tuple(x)`
-|`List`|`[1,'2']`
+|String|`"str"`
+|Number|`1, 2.5`
+|Relation|`rel(x) true;`
+|Functor|`Tuple(x)`
+|List|`[1,'2']`
+|Table|`{x=1 and y='2'}`
 
 |Operators| 
 --- | 
@@ -32,3 +25,13 @@
 |`str`
 |`int`
 |`num, real`
+
+Common syntax sugar
+
+|Syntax |Output
+--- | --- |
+|`#str`|`size(str)`
+|`t.x`|`table.get(t,'x')`
+|`t[x]`|`table.get(t,x)`
+|`t.x:2`|`table.set(t,x,2)`
+|`:f(2)`|functor
