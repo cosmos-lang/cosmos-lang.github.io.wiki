@@ -108,14 +108,14 @@ The default data structures provided by the language have been chosen to address
 
 The above is only a general observation. It doesn't mean declarative languages have no dictionaries. However, they often lacked dedicated syntax for them, documentation, etc. There's a clear bias and such a bias can influence how programmers use a language.
 
-The goal was to supply structures for any style of programming. A programmer can use tables much like they would in an imperative language, but they can make use of functors aswell.
+The goal was to provide support for any style of programming. A programmer can use tables much like they would in an imperative language, but they can make use of functors aswell.
 
-Because of their extensive use in declarative/imperative languages, functors and tables have been chosen to be important data structures in cosmos. Needless to say, the programmer can use those to implement their own structures as is the point of user-made libraries.
+Because of their extensive use, functors and tables have been chosen to be important data structures in cosmos. Nevertheless, the programmer can use those to implement their own structures if they need more specialization as is the point of user-made libraries.
 
 Why Tables?
 ----
 
-As a prototypal language, tables are much like _JavaScript Objects_ and _Lua tables_ of the same name.
+Tables are much like _JavaScript Objects_ and _Lua tables_ of the same name.
 
 Tables in prototypal languages can fulfill a number of uses and are highly useful,
 
