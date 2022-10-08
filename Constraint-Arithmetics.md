@@ -15,7 +15,13 @@ In general, a statement or assertion in Cosmos holds true until proven wrong. In
 * `x>5` holds true until a statement like `x=1` disproves it (_x_ is instantiated to a value below 5).
 * `x=1` holds true until `x=2` or `x>1` disproves it (_x_ is either instantiated to 2 or above 1).
 
-The constraint system takes care to store relevant statements as _constraints_.
+_Logic interpretation_
+
+An arithmetic statement or definition holds true until proven otherwise.
+
+_Procedural interpretation_
+
+The constraint system takes care to store relevant statements as _constraints_. If the system sees that a stored constraint was contradicted, evaluation may fail.
 
 How do we implement arithmetics?
 ---
