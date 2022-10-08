@@ -15,11 +15,11 @@ In a logic language, these operators are more important than they may first seem
 | x = 2
 ```
 
-It may be said that these operators are short-circuiting, since the second statement of OR/AND may not be evaluated if the first is sufficient to determine the truth value.
-
 But more than that, OR introduces non-determinism to the language. The interpreter may give more than one "answer" for statements joined by OR.
 
 As long as a valid interpretation for the statements holds, the interpreter will reply with an "answer".
+
+(It may be said that these operators are short-circuiting, since the second statement of OR/AND may not be evaluated if the first is sufficient to determine the truth value.)
 
 Case statements
 ---
@@ -27,9 +27,10 @@ Case statements
 Because _and_ and _or_ are so important, they can also be written using _case_ or its alias _cond_ with the same meaning.
 ```js
 //this is equivalent to ...
-//x=1 and 2=y
+//(x=1 and y=1) or 2=y
 case
 	x = 1
+	y = 1
 case
 	y = 2
 ```
