@@ -38,7 +38,7 @@ In a regular language, `x>5` would fail if _x_ is not instantiated.
 
 If _x_ is instantiated, it should behave the same as any non-CLP language. This is also important; you're still able to opt-out of CLP by simply instantiating variables. This is partly what motivated us to have CLP as the default arithmetics.
 
-Even constraint languages usually default to classic arithmetics, even though there are quite a few CLP libraries. The equivalent of _x>5_ fails. In a sense this is like begging the user to make programs that are impure in a relational sense, i.e. incorrect. Thus our exploration of CLP arithmetics. A relation in our language should be pure by default.
+Although there are quite a few CLP libraries around, even constraint languages usually default to classic arithmetics. Classic arithmetic is impure. In a sense this is like begging the user to make programs that are impure in a relational sense, i.e. incorrect. Thus our exploration of CLP arithmetics. A relation in our language should be pure by default.
 
 Adding strings
 --
