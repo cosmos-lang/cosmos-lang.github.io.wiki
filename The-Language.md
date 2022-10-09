@@ -183,12 +183,15 @@ Historically, LP languages of the kind have implemented negation through negatio
 
 This was widely considered a mistake. This has highly limited experimentation with logic programming, as two operators were rendered mostly unusable. Any interested reader may look up its working and inherent problems.
 
-Therefore, Cosmos currently uses the best viable implementation that may be considered _sound_; negation-by-delayal. The evaluation of a statement _not p(x)_ is delayed until the parameters of _p_ are instantiated. If the statement is a simple arithmetic equation, it's reversed, e.g. _not x<=1_ becomes _x>1_.
+Therefore, Cosmos currently uses the next best implementation; negation-by-delayal. The evaluation of a statement _not p(x)_ is delayed until the parameters of _p_ are instantiated. If the statement is a simple arithmetic equation, it's reversed, e.g. _not x<=1_ becomes _x>1_.
 
 Conditionals sometimes make use of negation and thus may delay evaluation.
 
 We believe this is a good method for several reasons,
 
-- Non-logical programs don't leave arguments uninstantiated in a not-stm. It's simply unheard of. Therefore, programmers who want to keep the style functional/imperative will get the same result as _p_ will immediately be evaluated.
-- Constructive negation is different entirely; _not p(x)_ is not the same as _non_p(x)_. While constructive negation is an interesting alternative, it doesn't have the same meaning. We recommend implementing such statements manually or in an appropriate module.
+- Programmers who want to keep the style functional/imperative will still get the same result; as parameters in an expression/condition are always instantiated in functional/imperative programming, _p_ will immediately be evaluated.
+-  While constructive negation is an interesting alternative, there are also trade-offs and we don't consider it to provide a true _not_ operator. We recommend implementing such statements manually or in an appropriate module, perhaps as a _non_ operator.
 - The limitations of negation-by-delayal also exist in regular LP with _and/or_ or constraint programming, e.g. infinite loops may arise.
+- Despite limitations, it may be considered _sound_ and goes well with constraints.
+
+Still, the workings of _not/if_ are still up-to-change.
