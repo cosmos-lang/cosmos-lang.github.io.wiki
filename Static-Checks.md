@@ -80,10 +80,9 @@ The function mode
 
 A function,
 * Only yields one answer.[1]
-* Doesn't yield no answer, i.e. _false_.
-* The conditional is changed so that it picks a single choice.
+* Doesn't yield _false_, i.e. no answer.
 
-The main change in using the function mode is that the _conditional_ itself changes. Since a function is only intended to give one answer, the conditional can be optimized.
+The main change in using the function mode is that the _conditional_ itself changes. A function is meant only to receive input parameters and produce output from them, so that even a procedural if-else suffices. It takes the first answer and moves to the body, or if the condition fails move to the else clause.
 
 [1] Note: This is not completely enforced by the Cosmos™ compiler, as of yet. As such, we ask to have some caution when using the function mode. If used incorrectly, it can lead to unsound code.
 
