@@ -73,7 +73,7 @@ This is simplified compared to modes in other LP languages as there's an intuiti
 
 In Cosmos, a function is essentially a relation that's constrained and has limited behavior. A relation built with _rel_ is unconstrained.
 
-This is designed so that you may at any time switch a function to a relation by simply switching modes, and you'll now have a pure relation- a relation made like that will invariably have a logical interpretation, although you may need to check if it's the one intended.
+This is designed so that you may at any time switch a function to a relation or vice versa by simply switching modes. Simply having the _rel_ mode should mean it's a pure relation with a logical interpretation, although you may need to check if it's the one intended.
 
 The function mode
 --
