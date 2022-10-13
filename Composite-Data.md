@@ -43,7 +43,7 @@ This is not the only way we could represent a person, of course. Cosmos™ has _
 Tuple
 ---
 
-If we simply to group things together, any functor is enough. We may use a _F_ or _Tuple_ functor for this.
+If we simply want to group things together, any functor is enough. We may use a _F_ or _Tuple_ functor for this.
 
 ```lua
 > Tuple(x,1) = Tuple('x', y)
