@@ -187,11 +187,10 @@ Therefore, Cosmos currently uses the next best implementation; negation-by-delay
 
 Conditionals sometimes make use of negation and thus may delay evaluation.
 
-We believe this is a good method for several reasons,
+Despite limitations, we consider this is an improvement over negation-by-failure. Constraints also work within these limitation and even our simple implementation may be considered _sound_. Simply delaying is preferable over giving a wrong result. Programmers who want to keep the style functional/imperative will still get the expected; as parameters in a boolean expression are always instantiated in functional/imperative programming, _p_ will immediately be evaluated.
 
-- Programmers who want to keep the style functional/imperative will still get the same result; as parameters in an expression/condition are always instantiated in functional/imperative programming, _p_ will immediately be evaluated.
--  While constructive negation is an interesting alternative, there are also trade-offs and we don't consider it to provide a true _not_ operator. We recommend implementing such statements manually or in an appropriate module, perhaps as a _non_ operator.
-- The limitations of negation-by-delayal also exist in regular LP with _and/or_ or constraint programming, e.g. infinite loops may arise.
-- Despite limitations, it may be considered _sound_ and goes well with constraints.
+Logic programmers also have the option of implementing negative statements manually or implementing their own negation in an appropriate module, perhaps as a _non_ operator.
 
-Still, the workings of _not/if_ are still up-to-change.
+Still, the workings of _not/if_ are up-to-change.
+
+We'll listen to proposals for an improved _not/if_ and might consider it after considering tradeoffs.
