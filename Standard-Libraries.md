@@ -222,9 +222,9 @@ Input and output utilities. Use `require('io')`.
 
 **readFile.Relation String String**
 
-Ever wanted to simply get an entire file as a string? Because sometimes all you need is to get the text of a file as a string.  No need to pass through file objects, synchronous-related documentation, etc. Just get a file as a string. Doesn't it sound great for scripting? Yet this incredibly useful function is not provided in the core of many languages and the user is left to custom implementation. It's if you use Cosmos.
+Ever wanted to simply get an entire file as a string? Because sometimes all you need is to get the text of a file as a string.  No need to pass through file objects, synchronous-related documentation, etc. Just get a file as a string. Doesn't it sound great for scripting? Yet this incredibly useful function is not provided in the core of many languages and the user is left to custom implementation. It's there if you use Cosmos.
 
-Perhaps one of the language's great gems, it gets the name of a file and returns the content as a string.
+Perhaps one of the language's great gems, it takes the name of a file and returns the content as a string.
 
 `s=io.readFile('in.txt')`
 
