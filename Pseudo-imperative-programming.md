@@ -35,6 +35,9 @@ Thus, we make use of a few operators from temporal logic[1]. Temporal logic is a
 
 For example, a statement `next x=2` states that _x_ will become _2_ in the next moment (which naturally is interpreted to mean the next loop). `init x=1` then says the initial value is 1.
 
+[1] Note that the operator _first_ has been renamed to _init_ and _while_ in itself is a temporal expression akin to _until_.
+
+
 _Logic/declarative interpretation_
 
 while(A) P: P is true while A holds.
@@ -44,6 +47,3 @@ _Procedural interpretation_
 The condition is evaluated. If true, the body is then evaluated; after that, any temporal variables are updated and the process repeats. If not, the loop ends and the expression is deemed true.
 
 As it has a condition, _while_ has similarities to _if_. The same optimizations are applied and the behavior is similarly changed depending on whether we're in relation or function mode (see Static Checks).
-
-[1] Note that the _first_ has been renamed to _init_ and _while_ in itself is a temporal expression akin to _until_.
-
