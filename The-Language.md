@@ -194,3 +194,14 @@ Logic programmers also have the option of implementing negative statements manua
 Still, the workings of _not/if_ are up-to-change.
 
 We'll listen to proposals for an improved _not/if_ and might consider it after considering tradeoffs.
+
+_Example_
+
+```
+> not p(x) //delayed
+| true
+> not p(2)
+| false
+```
+
+The statement _not p(x)_ was only deemed true as a matter of course. We're in fact delaying the evaluation of _p(x)_ as _x_ is not instantiated. Meanwhile _p(2)_ is without a doubt true, making _not p(2)_ false.
