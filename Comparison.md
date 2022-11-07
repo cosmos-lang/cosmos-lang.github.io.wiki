@@ -10,7 +10,7 @@ In doing so, it aims to make logic programming easy by providing a variety of sy
 - Functional programming (closures, higher-order relations).
 - Immutable data structures.
 
-In fact, we make use of advances in functional and logic languages. There's even support for a procedural style of programming.
+In fact, we make use of advances in functional and logic languages. There's even support for a [procedural style of programming](https://github.com/cosmos-lang/cosmos-lang.github.io/wiki/Pseudo-imperative-programming).
 
 A transpiler
 --
@@ -62,10 +62,10 @@ Note that while we lose the ability to define simple facts like `human(socrates)
 
 As a matter of fact, programs that use simple atomic facts like `human(socrates)` are rare even in Prolog. While there may be a niche for such DB-like programming, it can be implemented in a number of ways and simply should not be the focus of a general-purpose language!
 
-It's not Prolog
+It's not Prolog!
 --
 
-As a _logic programming language_ based on Prolog, Cosmos can be easily compared to Prolog. It's not Prolog, of course!
+As a logic programming language based on Prolog, Cosmos can be easily compared to Prolog. It's not Prolog, of course!
 
 Many features of ancient, classic Prolog (such as variables needing to be uppercase) did arguably not age well and are not common today.
 
