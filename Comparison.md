@@ -69,7 +69,36 @@ As a logic programming language based on Prolog, Cosmos can be easily compared t
 
 Many features of ancient, classic Prolog (such as variables needing to be uppercase) did arguably not age well and are not common today.
 
-It's sometimes better to forget about Prolog entirely when using the Cosmos™ programming language.
+It's sometimes better to forget about Prolog entirely when using the Cosmos™ programming language. Naturally, even reading this page is optional if one does not care about such comparisons.
+
+Common criticisms
+--
+
+Cosmos of course addresses several criticisms of the language Prolog.
+
+_Upper and lowercase variables_
+
+While this is more of a preference than a fair criticism, many feel that distinguishing upper from lowercase variables is not a feature that has aged well or adopted wide use in programming at large. Cosmos adopts a more modern syntax and thus avoids the issue.
+
+_Falling back from the paradigm_
+
+Another criticism is the common use of the _cut_ operators. This is already addressed to some extent by Prolog itself with soft-cut. Still, both are extra-logical and at times makes code unreadable or unreliable.
+
+Cosmos™ provides a better facility for when one wants to leave the logic paradigm in the form of functions. This is naturally more readable, and a non-logic programmer is already familiar the idea of a function. In addition to that, functions exist in logic.
+
+```javascript
+fun fact(x,y)
+	if(x=0)
+		y=1
+	else
+		y=x*fact(x-1)
+```
+
+A _cut_ operator may be compared to _goto_. While a control structure such as __if__ still deep down makes use of _goto_, it's usually considered a better abstraction. A procedural programmer thus favors using if-stms and while-stms. Similarly, we believe functions to be a better abstraction than using raw non-logical operators.
+
+_Infinite loops_
+
+While it's considered a criticism of the logic paradigm that the possibility of an infinite loop exists in otherwise logical code, it's simply not avoidable for any programming language. The same is true for functional programming.
 
 Immutable data structures
 --
