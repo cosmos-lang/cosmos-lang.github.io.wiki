@@ -66,7 +66,7 @@ print(x)//1
 
 Although we changed the value of _x_ internally using the pseudo-imperative operator `!`, this doesn't affect _x_ outside. Thus, for all intents and purposes _p_ may still be considered a pure relation. Pseudo-imperative programming using _init_ and _next_ goes further as we try to give it a declarative meaning, as explained above. Even the code `!x=2` may simply be considered as changing the alias _x_ (see below).
 
-The temporal operators do have an advantage in that they're monotonic. `next x=2 and print(x)` or `print(x) and next x=2` has the same meaning, even if we change the order of statements.
+The temporal operators do have an advantage in that they're monotonic. `next x=2 and print(x)` and `print(x) and next x=2` have the same meaning, even if we change the order of statements.
 
 _What about foreach?_
 
