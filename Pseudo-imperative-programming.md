@@ -2,6 +2,41 @@
 Pseudo-imperative programming
 --
 
+Cosmos is a multi-paradigm language of sorts and aims to provide some support for a procedural style of programming.
+
+Such code is invariably self-contained, or may be taken to be syntax sugar for declarative code, so that we do not truly believe it to be imperative. Hence, pseudo-imperative programming.
+
+For example,
+
+```javascript
+rel p(x)
+  !x=2 //change 'x' to refer to 2
+  print(x)//2
+x=1
+p(x)
+print(x)//1
+```
+
+Although we changed the value of _x_ internally using the pseudo-imperative operator `!`, this doesn't affect _x_ outside. Thus, for all intents and purposes _p_ may still be considered a pure relation. We simply changed the alias _x_. Pseudo-imperative programming using _init_ and _next_ goes further as we try to give it a declarative meaning.
+
+Procedural programming
+--
+
+Changing alias [todo]
+--
+
+```javascript
+!x=x+2
+```
+
+This may be considered syntax sugar for the common pattern,
+
+```javascript
+x2=x1+2
+```
+
+[Note: ! is not implemented as of 0.33, although _init_/_next_ is to some extent but we still consider it to be in experimental stage.]
+
 while [experimental]
 ----
 
