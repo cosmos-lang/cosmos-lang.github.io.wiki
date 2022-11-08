@@ -74,11 +74,26 @@ It's sometimes better to forget about Prolog entirely when using the Cosmos™ p
 Common criticisms
 --
 
-Cosmos of course addresses several criticisms of the language Prolog.
+Cosmos of course addresses several criticisms of the language Prolog. Some criticisms may seem subjective; however, they're still a result of our survey on common criticisms. Often, the opinion is held by Prolog programmers themselves.
 
 _Upper and lowercase variables_
 
 While this is more of a preference than a fair criticism, many feel that distinguishing upper from lowercase variables is not a feature that has aged well or adopted wide use in programming at large. Cosmos adopts a more modern syntax and thus avoids the issue.
+
+_Too many variables_
+
+Several syntax sugar has the effect of reducing the amount of temporary variables needed.
+
+An example of this is the function syntax.
+
+`x=double(double(2))`
+
+This may shorten the code,
+
+```javascript
+double(2,x1)
+double(x1,x)
+```
 
 _Falling back from the paradigm_
 
