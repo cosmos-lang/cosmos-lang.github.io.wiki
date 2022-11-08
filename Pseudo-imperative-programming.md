@@ -17,7 +17,7 @@ p(x)
 print(x)//1
 ```
 
-Although we changed the value of _x_ internally using the pseudo-imperative operator `!`, this doesn't affect _x_ outside. Thus, for all intents and purposes _p_ may still be considered a pure relation. We simply changed the alias _x_. Pseudo-imperative programming using _init_ and _next_ goes further as we try to give it a declarative meaning.
+Although we changed the value of _x_ internally using the pseudo-imperative operator `!`, this doesn't affect _x_ outside. Thus, for all intents and purposes _p_ may still be considered a pure relation. Even the code `!x=2` may simply be considered as changing the alias _x_. Pseudo-imperative programming using _init_ and _next_ goes further as we try to give it a declarative meaning.
 
 Procedural programming
 --
