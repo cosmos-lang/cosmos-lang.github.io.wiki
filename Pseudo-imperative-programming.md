@@ -12,6 +12,8 @@ while(x<6)
 print(x)//6
 ```
 
+We state that (1) the initial value of _x_ is 1, and (2) while x<6, the value of _x_ will be written and increased by 1. 
+
 The code will successively write every integer from 1 to 6.
 
 Procedural programming
@@ -29,7 +31,7 @@ while x<6
 print x
 ```
 
-In the procedural paradigm, code is like a recipe with instructions to be read by the machine. Typically control mechanisms such as _if/while/for_ may be used to loop through instructions. Variables are not mathematical variables but more like _slots_ or _cells_ that we change with a _set_ instruction.
+In the procedural paradigm, code is like a recipe with instructions to be read by the machine. Typically statements such as _if/while/for_ may be used to control the flow of instructions. Variables are not mathematical variables but more like _slots_ or _cells_ that we change with a _set_ instruction.
 
 Time in while-expressions
 --
@@ -50,8 +52,6 @@ Thus, we make use of a few operators from temporal logic[1]. Temporal logic is a
 * _next:_ a statement will be true at the next moment in time.
 
 For example, a statement `next x=2` states that _x_ will become _2_ in the next moment (which naturally is interpreted to mean the next loop). `init x=1` then says the initial value is 1.
-
-Going back to our example, we state that (1) the initial value of _x_ is 1, (2) while x<6, the value of _x_ will be written and increased by 1. 
 
 _Logic/declarative interpretation_
 
