@@ -51,6 +51,8 @@ Thus, we make use of a few operators from temporal logic[1]. Temporal logic is a
 
 For example, a statement `next x=2` states that _x_ will become _2_ in the next moment (which naturally is interpreted to mean the next loop). `init x=1` then says the initial value is 1.
 
+Going back to our example, we state that (1) the initial value of _x_ is 1, (2) while x<6, the value of _x_ will be written and increased by 1. 
+
 _Logic/declarative interpretation_
 
 while(A) P: P is true while A holds.
