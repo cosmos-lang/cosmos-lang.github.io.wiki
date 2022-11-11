@@ -14,10 +14,27 @@ print(x)//6
 
 The code will successively write every integer from 1 to 6.
 
+Procedural programming
+--
+
+The above code mimics a common procedural pattern.
+
+Using a procedural lens, we'd read our initial example with _while_ as,
+
+```
+set x to 1
+while x<6
+	print x
+	set x to 1+x
+print x
+```
+
+In the procedural paradigm, code is like a recipe with instructions to be read by the machine. Typically control mechanisms such as _if/while/for_ may be used to loop through instructions. Variables are not mathematical variables but more like _slots_ or _cells_ that we change with a _set_ instruction.
+
 Time in while-expressions
 --
 
-A _while_ statement commonly relies on the truth value of its condition. It's executed repeatedly if the condition is _true_, and stops when the condition is false. However, it's typically unthinkable for a statement in a LP language to change truth values. A condition like 1=1 would simply render the while-statement redundant. Thus, we introduce a notion of time.
+A _while_ statement commonly relies on the truth value of its condition. It's executed repeatedly if the condition is _true_, and stops when the condition is _false_. However, it's typically unthinkable for a statement in a LP language to change truth values. A condition that never changes would simply render the while-statement redundant. Thus, we introduce a notion of time.
 
 It's common sense that the truth of a statement in natural language may change over time.
 
@@ -66,24 +83,11 @@ print(x)//1
 
 Although we changed the value of _x_ internally using the pseudo-imperative operator `!`, this doesn't affect _x_ outside. Thus, for all intents and purposes _p_ may still be considered a pure relation. Pseudo-imperative programming using _init_ and _next_ goes further as we try to give it a declarative meaning, as explained above. Even the code `!x=2` may simply be considered as changing the alias _x_ (see below).
 
-The temporal operators do have an advantage in that they're monotonic. `next x=2 and print(x)` and `print(x) and next x=2` have the same meaning, even if we change the order of statements.
+The temporal operators do have an advantage in that they're monotonic. `next x=2 and p(x)` and `p(x) and next x=2` have the same meaning, even if we change the order of statements.
 
 _What about foreach?_
 
 We explicitly wanted to avoid a worst-case of having a _foreach_ with no _while/for_, as it doesn't fully convey the procedural style. A _foreach_ is less general; it works for the simplest of cases but requires a custom iterator for everything else. Merely providing _foreach_ is akin to implementing a _map_ and then not providing recursion; it doesn't convey the functional paradigm very well.
-
-Procedural programming
---
-
-In the procedural paradigm, code is read as a recipe with machine-like instructions. Typically control mechanisms such as _if/while/for_ may be used to loop through instructions. Using a procedural lens, we'd read our initial example with _while_ as,
-
-```
-set x to 1
-while x<6
-	print x
-	set x to 1+x
-print x
-```
 
 Changing alias with ! [todo]
 --
