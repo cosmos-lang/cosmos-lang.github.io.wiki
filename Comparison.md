@@ -38,9 +38,9 @@ A beginner programmer would have to know about each beforehand and load both lib
 It's not Prolog!
 --
 
-As a logic programming language based on Prolog, Cosmos can be easily compared to Prolog. As a LP language it does take a lot from Prolog. It's not Prolog, of course!
+As a logic programming language based on Prolog, Cosmos can be easily compared to Prolog. It's not Prolog, of course!
 
-In practice, it's such a leap to go from Prolog to a modern language that such comparisons are historical trivia. It's sometimes better to forget about Prolog entirely when using the Cosmos™ programming language. As seen above, one can see some of the differences even in logical aspects of the language. Naturally, even reading this page is optional if one does not care about such comparisons.
+In practice, it's quite a leap to go from Prolog to a language with modern syntax and conventions. It's sometimes better to forget about Prolog entirely when using the Cosmos™ programming language. Naturally, even reading this page is optional if one does not care about such comparisons.
 
 Syntax
 --
