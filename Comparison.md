@@ -35,6 +35,13 @@ A beginner programmer would have to know about each beforehand and load both lib
 
 [1] Even if constraint logic programming is old, to our knowledge its addition as a language pack is relatively recent.
 
+It's not Prolog!
+--
+
+As a logic programming language based on Prolog, Cosmos can be easily compared to Prolog. As a LP language it does take a lot from Prolog. It's not Prolog, of course!
+
+In practice, it's such a leap to go from Prolog to a modern language that such comparisons are historical trivia. It's sometimes better to forget about Prolog entirely when using the Cosmos™ programming language. As seen above, one can see some of the differences even in logical aspects of the language. Naturally, even reading this page is optional if one does not care about such comparisons.
+
 Syntax
 --
 
@@ -61,15 +68,6 @@ rel mortal(x)
 Note that while we lose the ability to define simple facts like `human(socrates)` in the same way, complex relations remain largely the same.
 
 As a matter of fact, programs that use simple atomic facts like `human(socrates)` are rare even in Prolog. While there may be a niche for such DB-like programming, it can be implemented in a number of ways and simply should not be the focus of a general-purpose language!
-
-It's not Prolog!
---
-
-As a logic programming language based on Prolog, Cosmos can be easily compared to Prolog. It's not Prolog, of course!
-
-Many features of ancient, classic Prolog (such as variables needing to be uppercase) did arguably not age well and are not common today.
-
-It's sometimes better to forget about Prolog entirely when using the Cosmos™ programming language. Naturally, even reading this page is optional if one does not care about such comparisons.
 
 Common criticisms
 --
@@ -114,31 +112,3 @@ A _cut_ operator may be compared to _goto_. While a control structure such as __
 _Infinite loops_
 
 While it's considered a criticism of the logic paradigm that the possibility of an infinite loop exists in otherwise logical code, it's simply not avoidable for any programming language. The same is true for functional programming.
-
-Immutable data structures
---
-
-There's a lot of support for _immutable data structures_ such as dictionaries, even providing special syntax.
-
-The code below uses prototypal-style programming to encapsulate our _human/mortal_ relations in a module.
-
-```lua
-module_={
-	rel human(x)
-		x='socrates'
-		
-	rel mortal(x)
-		human(x)
-}
-export(module_)
-```
-
-The syntax sugar and whitespace avoids a lot of tedious work,
-
-```
-table.new(module0)
-table.set(module0,rel human(x) x='socrates';, module1)
-table.set(module1,rel mortal(x) human(x);, module_)
-export(module_)
-```
-
