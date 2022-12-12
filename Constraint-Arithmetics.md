@@ -31,7 +31,7 @@ How do we implement arithmetics?
 
 There are many known constraint systems. However, most would not work well as the default arithmetics. CLP(FD) is limited to integers. Thus, Cosmos uses CLP for Reals[1].
 
-The decision to use floating-points as the default number type has worked fine for many similar languages. For a high-level logical prototypal language, it's not an issue. Furthermore, we avoid the more pressing issue of mixing constraint systems.
+The decision to use floating-points as the default number type has worked fine for quite a few scripting languages. For a high-level logic-based scripting language, it's not particularly an issue. Furthermore, we avoid the more pressing issue of mixing constraint systems.
 
 However, one can use other systems by calling the host language.
 
