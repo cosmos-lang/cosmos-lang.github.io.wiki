@@ -42,7 +42,7 @@ Such code is invariably self-contained, so that we do not truly believe it to be
 
 One may think of it as temporarily falling back to procedural programming to get a result that you may then use in declarative code.[1]
 
-Alternatively, the user may think of it as a limited form of temporal logic which is where the idea of using _next_ as an operator comes from (in contrast to _let/set_).[2] In that case, a loop is interpreted to mean a moment in time.
+Alternatively, the user may think of it as a limited form of temporal logic which is where the idea of using _next_ as an operator comes from (in contrast to _let/set_) which we believe gives it a better declarative reading.[2] In that case, a loop is interpreted to mean a moment in time.
 
 [1] We also explicitly wanted to avoid the worst-case of having a _foreach_ with no _while_, as it is less general. Merely providing _foreach_ is akin to implementing a _map_ and then not providing recursion; it doesn't convey the functional paradigm very well.
 
@@ -51,7 +51,7 @@ Alternatively, the user may think of it as a limited form of temporal logic whic
 init/next in while-expressions
 --
 
-`next x` refers to the value of x in the next loop and `init x` is read as the initial value of x. As the value of x changes, we may see it as a temporal variable.
+`next x` refers to the value of x in the next loop and `init x` is read as the initial value of x. Afterwards, any mention of `x` refers to its final value. As the value of x changes, we may see it as a temporal variable.
 
 ```javascript
 init x=1
