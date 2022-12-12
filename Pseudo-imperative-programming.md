@@ -34,11 +34,9 @@ In the procedural paradigm, code is like a recipe with instructions to be read b
 Pseudo-imperative programming
 --
 
-Cosmos is a multi-paradigm language of sorts and aims to provide some support for a procedural style of programming.
+It may seem brazen to introduce what seems like procedural programming when the language seemed to be wholly declarative as of a chapter ago. However, what we said in our section for Data Structures still holds true. Cosmos is a multi-paradigm language of sorts and we want to support a variety of programming styles including even a procedural style of programming.
 
-It may seem brazen to introduce what seems like procedural programming when the language seemed to be wholly declarative as of a chapter ago. However, what we said in our section for Data Structures still holds true. Cosmos is a multi-paradigm language of sorts and we want to support a variety of programming styles.
-
-Such code is invariably self-contained, so that we do not truly believe it to be imperative. Use of such expressions will not make it an impure relation. Hence, pseudo-imperative programming.
+Such code is invariably self-contained, so that we do not truly believe it to be imperative. Use of such expressions will not make a relation impure. Hence, pseudo-imperative programming.
 
 One may think of it as temporarily falling back to procedural programming to get a result that you may then use in declarative code.[1]
 
@@ -77,8 +75,6 @@ As it has a condition, _while_ has similarities to _if_. The same optimizations 
 Boilerplate code
 --
 
-The temporal operators do have an advantage in that they're monotonic. `next x=2 and p(x)` and `p(x) and next x=2` have the same meaning, even if we change the order of statements.
-
 This syntax also has the effect of removing excessive creation of temporary variables and boilerplate code.
 
 ```javascript
@@ -97,4 +93,4 @@ case
  true
 ```
 
-When using _next_, it's implicit that the value keeps being the same if there are no _next_ statements. Neither do we need to make a variable _x2_.
+When using temporal operators, it's implicit that the value keeps being the same if there are no _next_ statements. Neither do we need to make a variable _x2_.
