@@ -179,21 +179,21 @@ _Logical interpretation_
 Negation-by-delayal
 --
 
-Historically, LP languages of the kind have implemented negation through negation-by-failure.
+Although the working of _or/and_ is simple, there's still some debate on the ideal way to implement _not_ (and consequently _if_). An interested reader may look up to associated criticisms of its early implementation as negation-by-failure, showing how a naive implementation of this operator may be unsound. 
 
-This was widely considered a mistake. This has highly limited experimentation with logic programming, as two operators were rendered mostly unusable. Any interested reader may look up its working and inherent problems.
+We then turn to the next-best alternative; a statement is delayed until its variables are fully instantiated, at which time it can be properly evaluated.
 
 Therefore, Cosmos currently uses the next best implementation; negation-by-delayal. The evaluation of a statement _not p(x)_ is delayed until the parameters of _p_ are instantiated. If the statement is a simple arithmetic equation, it's reversed, e.g. _not x<=1_ becomes _x>1_.
 
-Conditionals sometimes make use of negation and thus may delay evaluation.
+The motivation for a delaying mechanism is simple.
 
-Despite limitations, we consider this is an improvement over negation-by-failure. Constraints also work within these limitation and even our simple implementation may be considered _sound_. Simply delaying is preferable over giving a wrong result. Programmers who want to keep the style functional/imperative will still get the expected; as parameters in a boolean expression are always instantiated in functional/imperative programming, _p_ will immediately be evaluated.
+"If a MU-PROLOG program returns some answer, you can be confident that it is correct." - An Introduction to MU-PROLOG
 
-Logic programmers also have the option of implementing negative statements manually or implementing their own negation in an appropriate module, perhaps as a _non_ operator.
+This by itself is a huge improvement over the earlier implementation.
 
-Still, the workings of _not/if_ are up-to-change.
+We'll in fact listen to any proposals one may have for different implementations of _not/if_.
 
-We'll listen to proposals for an improved _not/if_ and might consider it after considering tradeoffs.
+Logic programmers also have the option of implementing negative statements manually.
 
 _Example_
 
