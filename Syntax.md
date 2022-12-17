@@ -35,3 +35,4 @@ Common syntax sugar
 |`t[x]`|`table.get(t,x)`
 |`t.x:2`|`table.set(t,x,2)`
 |`:f(2)`|functor
+|`x in l`|`has(l,x)`
