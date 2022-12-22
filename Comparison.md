@@ -40,7 +40,7 @@ It's not Prolog!
 
 As a logic programming language based on Prolog, Cosmos can be easily compared to Prolog. It's not Prolog, of course!
 
-In practice, it's quite a leap to go from Prolog to a language with modern syntax and conventions. It's sometimes better to forget about Prolog entirely when using the Cosmos™ programming language. Naturally, even reading this page is optional if one does not care about such comparisons.
+In practice, it's quite a leap to go from Prolog to a language with modern syntax and conventions. It's sometimes better to forget about Prolog entirely when using the Cosmos™ programming language. Nonetheless, one might want to compare the two languages.
 
 Syntax
 --
@@ -67,7 +67,11 @@ rel mortal(x)
 
 Note that while we lose the ability to define simple facts like `human(socrates)` in the same way, complex relations remain largely the same.
 
-As a matter of fact, programs that use simple atomic facts like `human(socrates)` are rare even in Prolog. While there may be a niche for such DB-like programming, it can be implemented in a number of ways and simply should not be the focus of a general-purpose language!
+As a matter of fact, even in Prolog most programs will not boil down to such facts. A lot of them will even use operators like `->;` or `;`. This is an area where we excel. It's much easier to nest operators or even switch the order of statements in this syntax.
+
+There might be a niche for this DB-like programming and yet at the same we have relations like `append`.
+
+Such DB-like programming can still be implemented in a number of ways, although we don't believe it should be the sole focus of such a general-purpose language.
 
 Common criticisms
 --
@@ -93,6 +97,29 @@ double(2,x1)
 double(x1,x)
 ```
 
+This is also one use of our procedural-style features.
+
+```javascript
+rel p(init x,x)
+ if(x=2)
+  next x=1
+ else
+  q(x)
+```
+
+Compare to,
+
+```javascript
+rel p(x,x2)
+ if(x=2)
+  x2=1
+ else
+  q(x)
+  x2=x
+```
+
+Some may prefer using our pseudo-imperative syntax to avoid creating a _x2_ variable.
+
 _Falling back from the paradigm_
 
 Another criticism is the common use of the _cut_ operators. This is already addressed to some extent by Prolog itself with soft-cut. Still, both are extra-logical and at times makes code unreadable or unreliable. Such operators are generally considered straying away from pure logic programming.
@@ -107,7 +134,7 @@ fun fact(x,y)
 		y=x*fact(x-1)
 ```
 
-A _cut_ operator may be compared to _goto_. While a control structure such as __if__ still deep down makes use of _goto_, it's usually considered a better abstraction. A procedural programmer thus favors using if-stms and while-stms. Similarly, we believe functions to be a better abstraction than using raw non-logical operators.
+A _cut_ operator may be compared to _goto_. While a control structure such as __if__ still deep down makes use of _goto_, it's usually considered a better abstraction. A procedural programmer thus favors using if-stms and while-stms. Similarly, functions could be used a better abstraction than raw non-logical operators.
 
 _Infinite loops_
 
