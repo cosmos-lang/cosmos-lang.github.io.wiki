@@ -69,7 +69,7 @@ Note that while we lose the ability to define simple facts like `human(socrates)
 
 As a matter of fact, even in Prolog most programs will not boil down to such facts. A lot of them will even use operators like `->;` or `;`. This is an area where we excel. It's much easier to nest operators or even switch the order of statements in this syntax.
 
-There might be a niche for this DB-like programming and yet at the same we have relations like `append`.
+There might be a niche for this DB-like programming and yet at the same time we have relations like `append`.
 
 Such DB-like programming can still be implemented in a number of ways, although we don't believe it should be the sole focus of such a general-purpose language.
 
@@ -84,7 +84,7 @@ While this is more of a preference than a fair criticism, many feel that disting
 
 _Too many variables_
 
-Several syntax sugar has the effect of reducing the amount of temporary variables needed.
+A lot of syntax sugar has the effect of reducing the amount of temporary variables needed.
 
 An example of this is the function syntax.
 
@@ -106,6 +106,8 @@ rel p(init x,x)
  else
   q(x)
 ```
+
+Initializing a variable at the header is uncommon in procedural languages, though it fits into the style of most logic-based languages.
 
 Compare to,
 
