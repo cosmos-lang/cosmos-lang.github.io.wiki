@@ -33,7 +33,7 @@ The above code automatically makes use of _constraint logic programming_ and the
 
 A beginner programmer would have to know about each beforehand and load both libraries accordingly. Without prior knowledge and simply using the base language, it's very likely the code would be simply wrong. It's easy to commit any number of mistakes in a simple factorial.
 
-It's not impossible to use the language simply as a transpiler to Prolog. Cosmos is so-to-speak a "Prolog, the good parts". It compiles to a pure part of the language--though there are a few additions.
+It's not impossible to use the language simply as a transpiler to Prolog. It compiles to a pure part of the language--it's so to speak a "Prolog, the good parts". This is because, although this is technically up to change, Prolog is currently used as a host language.
 
 Pure by default
 --
@@ -81,8 +81,6 @@ Although we've used it for comparison's sake, in practice they're quite differen
 _Do I need to know Prolog to use the Cosmos™ programming language?_
 
 No.
-
-Prolog is currently used as a host language, though this is up to change.
 
 Common criticisms
 --
