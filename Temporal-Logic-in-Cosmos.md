@@ -50,6 +50,6 @@ This actually makes for a good declarative alternative to the procedural _while_
 The statement `next x=x+1` states that _x_ will become _x+1_ in the next moment (which naturally is interpreted to mean the next loop), i.e. its value will be increased by 1. It's implied the result is the final value of _x_.[2]
 
 [1] The closest analogue is perhaps the language Chronolog, which implements fibonacci
-[as follows](https://prnt.sc/L0AgOpEPVUk9).
+[as follows](https://prnt.sc/L0AgOpEPVUk9). Or perhaps Tempura.
 
 [2] The _while_ statement is implemented with the semantics of our default conditional. As such, the behavior will change depending on whether you're in function or relational mode.
