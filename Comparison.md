@@ -29,18 +29,16 @@ rel fact(x,y)
 
 Let's take a simple factorial relation.
 
-The above code automatically makes use of _constraint logic programming_ and the _reified if_ optimization, both of which are rather recent additions to LP.[1]
+The above code automatically makes use of _constraint logic programming_ and the _reified if_ optimization, both of which are rather recent additions to LP.
 
 A beginner programmer would have to know about each beforehand and load both libraries accordingly. Without prior knowledge and simply using the base language, it's very likely the code would be simply wrong. It's easy to commit any number of mistakes in a simple factorial.
-
-[1] Even if constraint logic programming is old, to our knowledge its addition as a language pack is relatively recent.
 
 It's not Prolog!
 --
 
-As a logic programming language, Cosmos can be easily compared to Prolog. It's not Prolog, of course!
+It's not impossible to use the language simply as a transpiler to Prolog. Cosmos is so-to-speak a "Prolog, the good parts". It compiles to a pure part of the language--though there are a few additions.
 
-In practice, it's quite a leap to go from Prolog to a language with modern syntax and conventions. It's sometimes better to forget about Prolog entirely when using the Cosmos™ programming language. Nonetheless, one might want to compare the two languages.
+Although we say that, in practice they're quite different languages with different conventions and syntax. 
 
 You are not expected to know Prolog to use it.
 
