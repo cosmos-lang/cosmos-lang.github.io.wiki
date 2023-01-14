@@ -33,14 +33,12 @@ The above code automatically makes use of _constraint logic programming_ and the
 
 A beginner programmer would have to know about each beforehand and load both libraries accordingly. Without prior knowledge and simply using the base language, it's very likely the code would be simply wrong. It's easy to commit any number of mistakes in a simple factorial.
 
-It's not Prolog!
---
-
 It's not impossible to use the language simply as a transpiler to Prolog. Cosmos is so-to-speak a "Prolog, the good parts". It compiles to a pure part of the language--though there are a few additions.
 
-Although we say that, in practice they're quite different languages with different conventions and syntax. 
+Pure by default
+--
 
-You are not expected to know Prolog to use it.
+This is also a good example of our pure-by-default philosophy. Code written in Cosmos is expected to be pure-by-default. What this means is that code written in the language should be pure (in the sense of _pure logic programming_) unless you go out of the way to make it impure instead of the reverse. In the factorial example, you don't need to load any libraries to make the code pure. 
 
 Syntax
 --
@@ -72,6 +70,19 @@ As a matter of fact, even in Prolog most programs will not boil down to such fac
 There might be a niche for this DB-like programming and yet at the same time we have relations like `append`.
 
 Such DB-like programming can still be implemented in a number of ways, although we don't believe it should be the sole focus of such a general-purpose language.
+
+It should also be noted that the use of _modern strings_ is more natural and expected in the Cosmos implementation.
+
+It's not Prolog!
+--
+
+Although we've used it for comparison's sake, in practice they're quite different languages with different conventions and syntax.
+
+_Do I need to know Prolog to use the Cosmos™ programming language?_
+
+No.
+
+Prolog is currently used as a host language, though this is up to change.
 
 Common criticisms
 --
@@ -124,9 +135,9 @@ Some may prefer using our pseudo-imperative syntax to avoid creating a _x2_ vari
 
 _Falling back from the paradigm_
 
-Another criticism is the common use of the _cut_ operators. This is already addressed to some extent by Prolog itself with soft-cut. Still, both are extra-logical and at times makes code unreadable or unreliable. Such operators are generally considered straying away from pure logic programming.
+Another criticism is the perhaps excessive use of extra-logical operators. Such operators are generally considered to stray away from pure logic programming.
 
-Cosmos™ provides a better facility for when one wants to leave the logic paradigm in the form of functions. This is naturally more readable, and a non-logic programmer is already familiar the idea of a function. In addition to that, functions exist in logic.
+Cosmos provides a better facility for when one wants to leave the logic paradigm in the form of functions. This is naturally more readable, and a non-logic programmer is already familiar the idea of a function. In addition to that, functions exist in logic.
 
 ```javascript
 fun fact(x,y)
@@ -136,7 +147,7 @@ fun fact(x,y)
 		y=x*fact(x-1)
 ```
 
-A _cut_ operator may be compared to _goto_. While a control structure such as __if__ still deep down makes use of _goto_, it's usually considered a better abstraction. A procedural programmer thus favors using if-stms and while-stms. Similarly, functions could be used a better abstraction than raw non-logical operators.
+A _cut_ operator may be compared to _goto_. While a control structure such as __if__ still deep down makes use of _goto_, it's usually considered a better abstraction. A procedural programmer thus favors using if-stms and while-stms. Similarly, functions could be used a better abstraction than raw non-logical operators. Of course, it's also our aim to provide ways to use pure relations effective, which by itself reduces the need for non-logical operators.
 
 _Infinite loops_
 
@@ -145,7 +156,7 @@ While it's considered a criticism of the logic paradigm that the possibility of 
 It's not Prolog!
 --
 
-Any Prolog users should be aware this is not intended nor meant to be a _carbon copy_ of Prolog as should be obvious by now. If any comparison is being made, it refers to the _non-deterministic depth-first search_ that the language is known for. Prolog is also a _tree-processing language_.
+Any Prolog users should be aware this is not intended nor meant to be a _carbon copy_ of Prolog as should be obvious by now. If any comparison is being made, it refers to the _non-deterministic depth-first search_ that the language is known for. They're also alike in that both provide minimal support for has minimal support for "DB-like" programming. Prolog is also a _tree-processing language_.
 
 For example, in Prolog the addition operator is a functor while in Cosmos it's treated as a predicate. Treating addition as a functor makes sense in the context of a tree-processing language. In Cosmos, you'd do the following.
 
@@ -155,8 +166,6 @@ functor(Add, Functor Number Number)
 calc(Add(1,2),z) //calc is a custom-made predicate that evaluates functors like 'Add'
 print(z) //3
 ```
-
-Prolog has minimal support for "DB-like" programming. Neither language is particularly focused in this kind of programming, placing more importance in general-purpose programming, and there are other options LP-wise, so they're alike in that sense.
 
 Cosmos focuses on using _pure logic programming_ (as in, for example, miniKanren) in the context of _high-level general-purpose scripting_.
 
