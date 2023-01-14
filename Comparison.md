@@ -158,7 +158,7 @@ calc(Add(1,2),z) //calc is a custom-made predicate that evaluates functors like 
 print(z) //3
 ```
 
-Prolog is also a DB-like programming. Neither language is particularly focused in DB-like programming, and both focus more on general-purpose programming leaving the rest for user libraries, so they're alike in that sense.
+Prolog has minimal support for "DB-like" programming. Neither language is particularly focused in this kind of programming, placing more importance in general-purpose programming, and there are other options LP-wise, so they're alike in that sense.
 
 Cosmos focuses on using _pure logic programming_ (as in, for example, miniKanren) in the context of _high-level general-purpose scripting_.
 
