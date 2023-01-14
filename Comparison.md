@@ -38,9 +38,11 @@ A beginner programmer would have to know about each beforehand and load both lib
 It's not Prolog!
 --
 
-As a logic programming language based on Prolog, Cosmos can be easily compared to Prolog. It's not Prolog, of course!
+As a logic programming language, Cosmos can be easily compared to Prolog. It's not Prolog, of course!
 
 In practice, it's quite a leap to go from Prolog to a language with modern syntax and conventions. It's sometimes better to forget about Prolog entirely when using the Cosmos™ programming language. Nonetheless, one might want to compare the two languages.
+
+You are not expected to know Prolog to use it.
 
 Syntax
 --
@@ -141,3 +143,23 @@ A _cut_ operator may be compared to _goto_. While a control structure such as __
 _Infinite loops_
 
 While it's considered a criticism of the logic paradigm that the possibility of an infinite loop exists in otherwise logical code, it's simply not avoidable for any programming language. The same is true for functional programming.
+
+It's not Prolog!
+--
+
+Any Prolog users should be aware this is not intended nor meant to be a _carbon copy_ of Prolog as should be obvious by now. If any comparison is being made, it refers to the _non-deterministic depth-first search_ that the language is known for. Prolog is also a _tree-processing language_.
+
+For example, in Prolog the addition operator is a functor while in Cosmos it's treated as a predicate. Treating addition as a functor makes sense as a tree-processing language. In Cosmos, you'd do the following.
+
+```javascript
+functor(Add, Functor Number Number)
+
+calc(Add(1,2),z) //calc is a custom-made predicate that evaluates functors like 'Add'
+print(z) //3
+```
+
+Prolog is also vaguely a DB-like programming. Neither language is particularly focused in DB-like programming as opposed to general-purpose programming, so they're alike in that sense.
+
+Cosmos focuses on using _pure logic programming_ (as in, for example, miniKanren) in the context of _high-level general-purpose scripting_.
+
+Simply copying ISO-Prolog would bring a number of other issues. For example, we'd rather name our relation _concat_ which is in line with a wider range of languages than _append_. Finally, this is a work-in-progress but as a language that tries _pure logic programming_ we'd rather reduce the amount of impure relations in the core language whereas ISO still uses negation-as-failure. 
