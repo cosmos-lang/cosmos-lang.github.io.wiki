@@ -149,7 +149,7 @@ It's not Prolog!
 
 Any Prolog users should be aware this is not intended nor meant to be a _carbon copy_ of Prolog as should be obvious by now. If any comparison is being made, it refers to the _non-deterministic depth-first search_ that the language is known for. Prolog is also a _tree-processing language_.
 
-For example, in Prolog the addition operator is a functor while in Cosmos it's treated as a predicate. Treating addition as a functor makes sense as a tree-processing language. In Cosmos, you'd do the following.
+For example, in Prolog the addition operator is a functor while in Cosmos it's treated as a predicate. Treating addition as a functor makes sense in the context of a tree-processing language. In Cosmos, you'd do the following.
 
 ```javascript
 functor(Add, Functor Number Number)
@@ -158,7 +158,7 @@ calc(Add(1,2),z) //calc is a custom-made predicate that evaluates functors like 
 print(z) //3
 ```
 
-Prolog is also vaguely a DB-like programming. Neither language is particularly focused in DB-like programming as opposed to general-purpose programming, so they're alike in that sense.
+Prolog is also a DB-like programming. Neither language is particularly focused in DB-like programming, and both focus more on general-purpose programming leaving the rest for user libraries, so they're alike in that sense.
 
 Cosmos focuses on using _pure logic programming_ (as in, for example, miniKanren) in the context of _high-level general-purpose scripting_.
 
