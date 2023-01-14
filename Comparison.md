@@ -156,17 +156,17 @@ While it's considered a criticism of the logic paradigm that the possibility of 
 It's not Prolog!
 --
 
-Any Prolog users should be aware this is not intended nor meant to be a _carbon copy_ of Prolog as should be obvious by now. If any comparison is being made, it refers to the _non-deterministic depth-first search_ that the language is known for. They're also alike in that both provide minimal support for has minimal support for "DB-like" programming. Prolog is also a _tree-processing language_.
+Any Prolog users should be aware this is not intended nor meant to be a carbon copy of Prolog as should be obvious by now. If any comparison is being made, it refers to the _non-deterministic depth-first search_ that the language is known for. Prolog is also a _tree-processing language_.
 
 For example, in Prolog the addition operator is a functor while in Cosmos it's treated as a predicate. Treating addition as a functor makes sense in the context of a tree-processing language. In Cosmos, you'd do the following.
 
 ```javascript
 functor(Add, Functor Number Number)
 
-calc(Add(1,2),z) //calc is a custom-made predicate that evaluates functors like 'Add'
+calc(Add(1,2),z) //calc is a custom-made predicate 
 print(z) //3
 ```
 
-Cosmos focuses on using _pure logic programming_ (as in, for example, miniKanren) in the context of _high-level general-purpose scripting_.
+Therefore, it should be emphasized that they're _different languages_. Cosmos focuses on using _pure logic programming_ (as in, for example, miniKanren) in the context of _high-level general-purpose scripting_.
 
 Simply copying ISO-Prolog would bring a number of other issues. For example, we'd rather name our relation _concat_ which is in line with a wider range of languages than _append_. Finally, this is a work-in-progress but as a language that tries _pure logic programming_ we'd rather reduce the amount of impure relations in the core language whereas ISO still uses negation-as-failure. 
