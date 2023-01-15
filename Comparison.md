@@ -12,6 +12,45 @@ In doing so, it aims to make logic programming easy by providing a variety of sy
 
 In fact, we make use of advances in functional and logic languages. There's even support for a [procedural style of programming](https://github.com/cosmos-lang/cosmos-lang.github.io/wiki/Pseudo-imperative-programming).
 
+_Do I need to know Prolog to use the Cosmos™ programming language?_
+
+No.
+
+As an early logic language, a comparison is (perhaps?) hard to avoid. Although we might refer to it within this section for comparison's sake, in practice they're quite different languages with different conventions and syntax. However, if you're not interested, you're free to skip this section.
+
+Syntax
+--
+
+As a point of comparison,
+
+```
+human(socrates).
+human(aristotle).
+
+mortal(x) <-
+    human(x).
+```
+
+See Cosmos code below.
+
+```javascript
+rel human(x)
+    x='socrates' or x='aristotle'
+	
+rel mortal(x)
+    human(x)
+```
+
+Note that while we lose the ability to define simple facts like `human(socrates)` in the same way, complex relations remain largely the same.
+
+As a matter of fact, even in Prolog most programs will not boil down to atomic facts. A lot of them will even use operators like `->;` or `;`. This is an area where we excel. It's much easier to nest operators or even switch the order of statements in this syntax.
+
+There might be a niche for this DB-like programming and yet at the same time we have relations like `append`.
+
+Such DB-like programming can still be implemented in a number of ways, although we don't believe it should be the sole focus of such a general-purpose language.
+
+It should also be noted that the use of _modern strings_ is more natural and expected in a Cosmos program.
+
 A transpiler
 --
 
@@ -40,52 +79,10 @@ Pure by default
 
 This is also a good example of our pure-by-default philosophy. Code written in Cosmos is expected to be pure-by-default. What this means is that code written in the language should be pure (in the sense of _pure logic programming_) unless you go out of the way to make it impure instead of the reverse. In the factorial example, you don't need to load any libraries to make the code pure. 
 
-Syntax
---
-
-As a point of comparison,
-
-```
-human(socrates).
-human(aristotle).
-
-mortal(x) <-
-    human(x).
-```
-
-See Cosmos code below.
-
-```javascript
-rel human(x)
-    x='socrates' or x='aristotle'
-	
-rel mortal(x)
-    human(x)
-```
-
-Note that while we lose the ability to define simple facts like `human(socrates)` in the same way, complex relations remain largely the same.
-
-As a matter of fact, even in Prolog most programs will not boil down to such facts. A lot of them will even use operators like `->;` or `;`. This is an area where we excel. It's much easier to nest operators or even switch the order of statements in this syntax.
-
-There might be a niche for this DB-like programming and yet at the same time we have relations like `append`.
-
-Such DB-like programming can still be implemented in a number of ways, although we don't believe it should be the sole focus of such a general-purpose language.
-
-It should also be noted that the use of _modern strings_ is more natural and expected in the Cosmos implementation.
-
-It's not Prolog!
---
-
-Although we've used it for comparison's sake, in practice they're quite different languages with different conventions and syntax.
-
-_Do I need to know Prolog to use the Cosmos™ programming language?_
-
-No.
-
 Common criticisms
 --
 
-Cosmos of course addresses several criticisms of the language Prolog. Some criticisms may seem subjective; however, they're still a result of our survey on common criticisms. Often, the opinion is held by Prolog programmers themselves.
+Before making this language, we did a survey on common criticisms of the language Prolog and we of course address them to our capability. Some criticisms may seem subjective; however, they're still a result of our survey on common criticisms. Often, the opinion is held by Prolog programmers themselves.
 
 _Upper and lowercase variables_
 
