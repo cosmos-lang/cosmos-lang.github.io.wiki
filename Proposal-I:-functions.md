@@ -38,6 +38,8 @@ Options include,
 
 We looked into nu-Prolog for an example of a typical 3-argument function. Nu-Prolog is old but one of the few sources on improving the pure aspects of Prolog, specifically on making use of its delayal mechanism. If there are any sources more up-to-date than nu-Prolog, let us know.
 
+See https://prnt.sc/hjSLojBAfhXL.
+
 ```javascript
 fun concat(l1,l2,l3)
 	if(l1=[])
