@@ -20,11 +20,11 @@ fun fact(x,y)
 
 A factorial is an easy case as your typical 2-arguments function. It can easily be assumed that its mode is `Relation In Out`.
 
-It can perhaps be optimized to a straight function that accepts `Relation In Out`, but we'll overlook this option since the language is only a transpiler.
-
-It's a given that a function compiles to _committed-choice_. However, one will note that this lets it be used with mode `Relation Out In` or even `Relation In In`.
+It can perhaps be optimized to a single function that accepts `Relation In Out`, but we'll overlook this option since the language is only a transpiler. As a transpiler, a function compiles conditionals to _committed-choice_. However, one will note that this lets it be used with mode `Relation Out In` or even `Relation In In`. These would require multiple functions, which we'd maybe prefer to avoid if we're making functions for optimization purposes.
 
 We propose to delay evaluation until either x or y is instantiated. Note that a different option would be to statically issue an error.
+
+We've a good argument for this. If factorial was made into a function due to being a bottleneck, the delay check may be done only once-it doesn't have to be done in the recursive call. We keep pure relational programming and the optimization is still possible.
 
 Options include,
 
