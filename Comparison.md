@@ -16,7 +16,7 @@ _Do I need to know Prolog to use the Cosmos™ programming language?_
 
 No.
 
-As an early logic language, a comparison is (perhaps?) hard to avoid. Although we might refer to it within this section for comparison's sake, in practice they're quite different languages with different conventions and syntax. However, if you're not interested, you're free to skip this section.
+As Prolog is an early logic language, a comparison is (perhaps?) hard to avoid. In practice they're quite different languages with different conventions and syntax. However, if you're not interested, you're free to skip this section. We'll try to restrict language comparisons to the respective pages. 
 
 Syntax
 --
@@ -164,4 +164,19 @@ print(z) //3
 
 Therefore, it should be emphasized that they're _different languages_. Cosmos focuses on using _pure logic programming_ (as in, for example, miniKanren) in the context of _high-level general-purpose scripting_.
 
-Simply copying ISO-Prolog would bring a number of other issues. For example, we'd rather name our relation _concat_ which is in line with a wider range of languages than _append_. Finally, this is a work-in-progress but as a language that tries _pure logic programming_ we'd rather reduce the amount of impure relations in the core language whereas ISO still uses negation-as-failure. 
+Simply copying ISO-Prolog would bring a number of other issues. For example, we'd rather name our relation _concat_ which is in line with a wider range of languages than _append_. This is also our idea of what a modern logic language should be. Finally, it cannot be ISO-Prolog in the first place because of its syntax and multi-paradigm support. It makes no more sense than expecting our language to be ISO-Pascal, yet... there are many who legitimately make this mistake. They're different languages.
+
+Finally, this is a work-in-progress but as a language that tries _pure logic programming_ we'd rather reduce the amount of impure relations in the core language whereas ISO still uses negation-as-failure. 
+
+Experimental
+--
+
+It's an extremely experimental language. In particular, one is aware there may be costs to some of the features. Like objects, first-class modules have a performance cost. This is something that may warrant further comparison.
+
+However, simply removing every feature that looks off might likewise ruin many potential uses for the language.
+
+Finally, we're looking for contributors. If you find any issues, you can send a fix through pastebin in the git discussion. 
+
+_Cosmos is not actually backed by any big or small corporations._
+
+If there's no contribution, it may not develop as quickly.
