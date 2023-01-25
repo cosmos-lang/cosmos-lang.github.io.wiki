@@ -168,14 +168,16 @@ Simply copying ISO-Prolog would bring a number of other issues. For example, we'
 
 Finally, this is a work-in-progress but as a language that tries _pure logic programming_ we'd rather reduce the amount of impure relations in the core language whereas ISO still uses negation-as-failure. 
 
+Clearly, it's our hope that a core library with increased focus on purity would provide a better basis for a logic language, while aspects that are not the focus on either languages such as database-style programming remain the same. Together with a changed syntax and multi-paradigm features, this might bring some life to logic programming.
+
 Experimental
 --
 
-It's an extremely experimental language. In particular, one is aware there may be costs to some of the features. Like objects, first-class modules have a performance cost. This is something that may warrant further comparison.
+Cosmos is an extremely experimental language. In particular, one is aware there may be costs to some of the features. Like objects, first-class modules have a performance cost. This is something that may warrant further comparison.
 
 However, simply removing every feature that looks off might likewise ruin many potential uses for the language.
 
-Finally, we're looking for contributors. If you find any issues, you can send a fix through pastebin in the git discussion. 
+Finally, we're looking for contributors. You may for example send fixes to any issues you find through pastebin in the git discussion. 
 
 _Cosmos is not actually backed by any big or small corporations._
 
