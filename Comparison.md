@@ -40,15 +40,22 @@ rel mortal(x)
     human(x)
 ```
 
+DB-like programming
+--
+
 Note that while we lose the ability to define simple facts like `human(socrates)` in the same way, complex relations remain largely the same.
 
 As a matter of fact, even in Prolog most programs will not boil down to atomic facts. A lot of them will even use operators like `->;` or `;`. This is an area where we excel. It's much easier to nest operators or even switch the order of statements in this syntax.
 
-There might be a niche for this DB-like programming and yet at the same time we have relations like `append`.
+There might be a niche for DB-like programming and yet at the same time we have relations like `concat` which are closer to regular programming and not in any way DB-like.
 
-Such DB-like programming can still be implemented in a number of ways, although we don't believe it should be the sole focus of such a general-purpose language.
+Such DB-like programming can still be implemented in a number of ways, although we don't believe it should be the sole focus of such a general-purpose language. In that sense, our languages don't differ much. Languages like Datalog put more focus on databases.
 
-It should also be noted that the use of _modern strings_ is more natural and expected in a Cosmos program.
+All in all,
+
+- Use of _modern strings_ is to be preferred (as in, more natural) than atoms. Whether a Prolog has modern strings depends on implementation.
+- Whitespace makes moving clauses around and use of complex operators easier.
+- DB-like programming is more-or-less just as supported.
 
 A transpiler
 --
@@ -170,11 +177,6 @@ Therefore, it should be emphasized that they're _different languages_. Cosmos fo
 Simply copying ISO-Prolog would bring a number of other issues. For example, we'd rather name our relation _concat_ which is in line with a wider range of languages than _append_. It also hinders exploration of _pure logic programming_. Many logic languages stray away from ISO for the same reason. Finally, Cosmos cannot be ISO-Prolog in the first place because of its syntax and multi-paradigm support. It makes no more sense than expecting our language to be ISO-Pascal. Cosmos is foremost an experiment on making an unique multi-paradigm language. 
 
 Clearly, it's our hope that a core library with increased focus on purity would provide a better basis for a logic language, while aspects that are not the focus on either languages such as database-style programming remain the same. Together with a changed syntax and multi-paradigm features, this might bring some life to logic programming.
-
-A few aspects in which we differ is,
-
-- Use of modern strings is to be preferred (as in, more ) than atoms.
-- 
 
 is/2
 --
