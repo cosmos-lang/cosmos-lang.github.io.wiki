@@ -100,11 +100,9 @@ _Need to use extra-logical operators when falling back from the paradigm_
 
 _Infinite loops hinder the logical aspect of the language_
 
---
+The first is an interesting albeit subjective criticism. Prolog is an old language and as such many syntactic choices like variables being uppercase did not get adopted by programming at large. While subjective, this hints to the endemic problem _low usability_ of Prolog-like languages. In particular, our criteria for usability includes both _familiarity_ and _simplicity_.
 
-The first is an interesting albeit subjective criticism. Prolog is an old language and as such many syntactic choices like variables being uppercase did not get adopted by programming at large. While subjective, this hints to the endemic problem that is _low usability_ of such languages. This fails criteria for usability includes both _familiarity_ and _simplicity_.
-
-Logic programs can also need a lot of variables, making them a tad verbose.
+Logic programs often need a lot of variables, making them a tad verbose.
 
 A lot of our introduced syntax sugar has the effect of decreasing the amount of variables.
 
@@ -158,26 +156,6 @@ A _cut_ operator may be compared to _goto_. While a control structure such as __
 
 Finally, it's considered a criticism of the logic paradigm that the possibility of an infinite loop exists in otherwise logical code. However, this is simply not avoidable for any programming language. The same is true for functional programming.
 
-It's not Prolog!
---
-
-Any Prolog users should be aware this is not intended nor meant to be a carbon copy of Prolog as should be obvious by now. If any comparison is being made, it refers to the _non-deterministic depth-first search_ that the language is known for. Prolog is also a _tree-processing language_.
-
-For example, in Prolog the addition operator is a functor while in Cosmos it's treated as a predicate. Treating addition as a functor makes sense in the context of a tree-processing language. In Cosmos, you'd do the following.
-
-```javascript
-functor(Add, Functor Number Number)
-
-calc(Add(1,2),z) //calc is a custom-made predicate 
-print(z) //3
-```
-
-Therefore, it should be emphasized that they're _different languages_. Cosmos focuses on using _pure logic programming_ (as in, for example, miniKanren) in the context of _high-level general-purpose scripting_.
-
-Simply copying ISO-Prolog would bring a number of other issues. For example, we'd rather name our relation _concat_ which is in line with a wider range of languages than _append_. It also hinders exploration of _pure logic programming_. Many logic languages stray away from ISO for the same reason. Finally, Cosmos cannot be ISO-Prolog in the first place because of its syntax and multi-paradigm support. It makes no more sense than expecting our language to be ISO-Pascal. Cosmos is foremost an experiment on making an unique multi-paradigm language. 
-
-Clearly, it's our hope that a core library with increased focus on purity would provide a better basis for a logic language, while aspects that are not the focus on either languages such as database-style programming remain the same. Together with a changed syntax and multi-paradigm features, this might bring some life to logic programming.
-
 is/2
 --
 
@@ -193,9 +171,23 @@ functor(Add, Functor)
 calc(Add(1,2),z) //calc is a custom-made predicate 
 print(z) //3
 ```
-- It has the side effect of making _1+1=2_ a result.
+
+- It has the side effect of making _1+1=2_ a valid result.
 
 Suffice to say, there are many reasons to deprecate the above operator.
+
+It's not Prolog!
+--
+
+Any Prolog users should be aware this is not intended nor meant to be a carbon copy of Prolog as should be obvious by now. If any comparison is being made, it refers to the _non-deterministic depth-first search_ that the language is known for. Prolog is also a _tree-processing language_.
+
+For example, in Prolog the addition operator is a functor while in Cosmos it's treated as a predicate. This is what led to _is/2_ above and may have made some sense in the context of a tree-processing language-though not as a logic language.
+
+Therefore, it should be emphasized that they're _different languages_. Cosmos focuses on using _pure logic programming_ (as in, for example, miniKanren) in the context of _high-level general-purpose scripting_.
+
+Simply copying ISO-Prolog would bring a number of other issues. For example, we'd rather name our relation _concat_ which is in line with a wider range of languages than _append_. It also hinders exploration of _pure logic programming_. Many logic languages stray away from ISO for the same reason. Finally, Cosmos cannot be ISO-Prolog in the first place because of its syntax and multi-paradigm support. Cosmos is foremost an experiment on making an unique multi-paradigm language. It makes no more sense than expecting our language to be ISO-Pascal.
+
+Clearly, it's our hope that a core library with increased focus on purity would provide a better basis for a logic language. Together with a changed syntax and multi-paradigm features, this might bring some life to logic programming.
 
 Experimental
 --
