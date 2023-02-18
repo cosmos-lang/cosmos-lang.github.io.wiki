@@ -8,7 +8,6 @@ In doing so, it aims to make logic programming easy by providing a variety of sy
 - Modules.
 - Types and better error-checking.
 - Functional programming (closures, higher-order relations).
-- Immutable data structures.
 
 In fact, we make use of advances in functional and logic languages. There's even support for a [procedural style of programming](https://github.com/cosmos-lang/cosmos-lang.github.io/wiki/Pseudo-imperative-programming).
 
@@ -79,6 +78,8 @@ Pure by default
 
 This is also a good example of our pure-by-default philosophy. Code written in Cosmos is expected to be pure-by-default. What this means is that code written in the language should be pure (in the sense of _pure logic programming_) unless you go out of the way to make it impure instead of the reverse. In the factorial example, you don't need to load any libraries to make the code pure. 
 
+Reducing the amount of impure relations in the core language is currently a work-in-progress.
+
 Common criticisms
 --
 
@@ -86,13 +87,19 @@ Before making this language, we did a survey on common criticisms of the languag
 
 _Upper and lowercase variables_
 
-While this is more of a preference than a fair criticism, many feel that distinguishing upper from lowercase variables is not a feature that has aged well or adopted wide use in programming at large. Cosmos adopts a more modern syntax and thus avoids the issue.
-
 _Too many variables_
 
-A lot of syntax sugar has the effect of reducing the amount of temporary variables needed.
+_Need to use extra-logical operators when falling back from the paradigm_
 
-An example of this is the function syntax.
+_Infinite loops hinder the logical aspect of the language_
+
+--
+
+The first is an interesting albeit subjective criticism. Prolog is an old language and as such many syntactic choices like variables being uppercase did not get adopted by programming at large. While subjective, this hints to the endemic problem that is _low usability_ of such languages. This fails criteria for usability includes both _familiarity_ and _simplicity_.
+
+Logic programs can also need a lot of variables, making them a tad verbose.
+
+A lot of our introduced syntax sugar has the effect of decreasing the amount of variables.
 
 `x=double(double(2))`
 
@@ -128,11 +135,9 @@ rel p(x,x2)
 
 Some may prefer using our pseudo-imperative syntax to avoid creating a _x2_ variable.
 
-_Falling back from the paradigm_
-
 Another criticism is the perhaps excessive use of extra-logical operators. Such operators are generally considered to stray away from pure logic programming.
 
-Cosmos provides a better facility for when one wants to leave the logic paradigm in the form of functions. This is naturally more readable, and a non-logic programmer is already familiar the idea of a function. In addition to that, functions exist in logic.
+Cosmos provides a better facility for when one wants to leave the logic paradigm in the form of functions. Any non-logic programmer is already familiar the idea of a function. Thus, it's a very readable abstraction. In addition to that, functions exist in logic, so we're not straying from logic programming as much as one would think.
 
 ```javascript
 fun fact(x,y)
@@ -144,9 +149,7 @@ fun fact(x,y)
 
 A _cut_ operator may be compared to _goto_. While a control structure such as __if__ still deep down makes use of _goto_, it's usually considered a better abstraction. A procedural programmer thus favors using if-stms and while-stms. Similarly, functions could be used a better abstraction than raw non-logical operators. Of course, it's also our aim to provide ways to use pure relations effective, which by itself reduces the need for non-logical operators.
 
-_Infinite loops_
-
-While it's considered a criticism of the logic paradigm that the possibility of an infinite loop exists in otherwise logical code, it's simply not avoidable for any programming language. The same is true for functional programming.
+Finally, it's considered a criticism of the logic paradigm that the possibility of an infinite loop exists in otherwise logical code. However, this is simply not avoidable for any programming language. The same is true for functional programming.
 
 It's not Prolog!
 --
@@ -164,16 +167,38 @@ print(z) //3
 
 Therefore, it should be emphasized that they're _different languages_. Cosmos focuses on using _pure logic programming_ (as in, for example, miniKanren) in the context of _high-level general-purpose scripting_.
 
-Simply copying ISO-Prolog would bring a number of other issues. For example, we'd rather name our relation _concat_ which is in line with a wider range of languages than _append_. This is also our idea of what a modern logic language should be. Finally, it cannot be ISO-Prolog in the first place because of its syntax and multi-paradigm support. It makes no more sense than expecting our language to be ISO-Pascal, yet... there are many who legitimately make this mistake. They're different languages.
-
-Finally, this is a work-in-progress but as a language that tries _pure logic programming_ we'd rather reduce the amount of impure relations in the core language whereas ISO still uses negation-as-failure. 
+Simply copying ISO-Prolog would bring a number of other issues. For example, we'd rather name our relation _concat_ which is in line with a wider range of languages than _append_. It also hinders exploration of _pure logic programming_. Many logic languages stray away from ISO for the same reason. Finally, Cosmos cannot be ISO-Prolog in the first place because of its syntax and multi-paradigm support. It makes no more sense than expecting our language to be ISO-Pascal. Cosmos is foremost an experiment on making an unique multi-paradigm language. 
 
 Clearly, it's our hope that a core library with increased focus on purity would provide a better basis for a logic language, while aspects that are not the focus on either languages such as database-style programming remain the same. Together with a changed syntax and multi-paradigm features, this might bring some life to logic programming.
+
+A few aspects in which we differ is,
+
+- Use of modern strings is to be preferred (as in, more ) than atoms.
+- 
+
+is/2
+--
+
+The Prolog _is_ predicate is another symptom of low usability in the language.
+
+- From a didactic perspective, an user is told that _=_ is the predicate for equality. You then have an _is_ predicate along with the _=_ predicate.
+- It increases the amount of global operators, which we want to avoid as a minimalist language.
+- At the same time, it obfuscates what we're really doing-using functors as arithmetics. If you really wanted to do that, the code below is enough.
+
+```javascript
+functor(Add, Functor)
+
+calc(Add(1,2),z) //calc is a custom-made predicate 
+print(z) //3
+```
+- It has the side effect of making _1+1=2_ a result.
+
+Suffice to say, there are many reasons to deprecate the above operator.
 
 Experimental
 --
 
-Cosmos is an extremely experimental language. In particular, one is aware there may be costs to some of the features. Like objects, first-class modules have a performance cost. This is something that may warrant further comparison.
+Cosmos is an extremely experimental language. In particular, one is aware there may be costs to some of the features. Like objects, first-class modules have a performance cost. There are many aspects that may warrant further investigation.
 
 However, simply removing every feature that looks off might likewise ruin many potential uses for the language.
 
