@@ -163,7 +163,7 @@ The Prolog _is_ predicate is another symptom of low usability in the language.
 
 - From a didactic perspective, an user is told that _=_ is the predicate for equality. You then have an _is_ predicate along with the _=_ predicate.
 - It increases the amount of global operators, which we want to avoid as a minimalist language.
-- At the same time, it obfuscates what we're really doing-using functors as arithmetics. If you really wanted to do that, the code below is enough.
+- At the same time, it obfuscates what we're really doing-using functors as arithmetics. If you really wanted to do that, the code below is enough. The intent is clearer and we avoid having an extra operator with special syntax. 
 
 ```javascript
 functor(Add, Functor)
