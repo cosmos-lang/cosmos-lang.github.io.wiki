@@ -185,7 +185,9 @@ For example, in Prolog the addition operator is a functor while in Cosmos it's t
 
 Therefore, it should be emphasized that they're _different languages_. Cosmos focuses on using _pure logic programming_ (as in, for example, miniKanren) in the context of _high-level general-purpose scripting_.
 
-Simply copying ISO-Prolog would bring a number of other issues. For example, we'd rather name our relation _concat_ which is in line with a wider range of languages than _append_. It also hinders exploration of _pure logic programming_. Many logic languages stray away from ISO for the same reason. Finally, Cosmos cannot be ISO-Prolog in the first place because of its syntax and multi-paradigm support. Cosmos is foremost an experiment on making an unique multi-paradigm language. It makes no more sense than expecting our language to be ISO-Pascal.
+Being usable as a Prolog alternative to an extent is definitely part of it, but that's not _all_ there is to the language. It has its own philosophy, syntax, multiple paradigms and there are influences from _other languages_ aswell. It's also not going to replace Prolog in historical value, etc.
+
+Simply copying ISO-Prolog would bring a number of other issues. For example, we'd rather name our relation _concat_ which is in line with a wider range of languages than _append_. Cosmos is also an experimental language and this would hinder our exploration of _pure logic programming_. Many logic languages stray away from ISO for the same reason. Finally, Cosmos is foremost an experiment on making an unique multi-paradigm language. It makes no more sense than expecting our language to be ISO-Pascal.
 
 Clearly, it's our hope that a core library with increased focus on purity would provide a better basis for a logic language. Together with a changed syntax and multi-paradigm features, this might bring some life to logic programming.
 
