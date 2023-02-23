@@ -102,7 +102,11 @@ _Infinite loops hinder the logical aspect of the language_
 
 The first is an interesting albeit subjective criticism. Prolog is an old language and as such many syntactic choices like variables being uppercase did not get adopted by programming at large. While subjective, this hints to the endemic problem _low usability_ of Prolog-like languages. In particular, our criteria for usability includes both _familiarity_ and _simplicity_.
 
-Logic programs often need a lot of variables, making them a tad verbose.
+Our exploration of logic programming more-or-less relies on the assumption that a lot of the problem users have with LP languages is simply low-usability. The relation for concatenating lists is _append_ and not as expected _concat_ or _list_concat_. An implementation that tries to catch up to this will at most have both-keeping the first for backward-compatibility. The result then is that the core library is bigger than it needs to be. Even though it's huge, a relation any scripting language with a minimal library has might easily not be there. If it's-you'll find it has been added only recently. This at least shows they're aware of the issue, but doesn't change that it's an issue-otherwise they wouldn't be fixing it.
+
+A paper-I unfortunately forgot which- mentions an implementation that didn't have a predicate for subtraction. The reason being the predicate of addition did subtraction too! This kind of mentality is still had by users of the language. Why have a commonly-used predicate when another does the job?
+
+Logic programs often need a lot of variables, making them a tad verbose. This sums up the second criticism.
 
 A lot of our introduced syntax sugar has the effect of decreasing the amount of variables.
 
