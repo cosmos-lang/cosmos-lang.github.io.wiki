@@ -131,25 +131,26 @@ Reducing the amount of impure relations in the core language is currently a work
 Common criticisms
 --
 
-Before making this language, we did a survey on common criticisms of the language Prolog and we of course address them to our capability. Some criticisms may seem subjective; however, they're still a result of our survey on common criticisms. Often, the opinion is held by Prolog programmers themselves.
+Typically, such languages tend to either,
 
-_Upper and lowercase variables_
+* Copy Prolog and its syntax entirely, sometimes for backwards compatibility, e.g. Ciao. In short, they're Prolog implementations.
+* Try to address perceived issues with the logical aspects of the language such as, for example, negation-by-failure, with a focus on pure logic programming, e.g, mini-kanren.
+
+While a lot of it is experimental, our language is the latter.
+
+_How it addresses impure operators_
+
+The main criticism is perhaps the existence of extra-logical operators. Such operators are generally considered to stray away from pure logic programming.
+
+This is also part of our pure-by-default philosophy.
+
+Operators like _not_ or _if_ are guaranteed to be pure, i.e. we don't use negation-by-failure. Whatever the mechanism we choose to use for their implementation is, you are guaranteed that using logical operators will _not_ be making your code impure in subtle ways.
 
 _Too many variables_
 
-_Need to use extra-logical operators when falling back from the paradigm_
+Logic programs often need a lot of variables, making them a tad verbose. This tends to be a relatively common criticism.
 
-_Infinite loops hinder the logical aspect of the language_
-
-The first is an interesting albeit subjective criticism. Prolog is an old language and as such many syntactic choices like variables being uppercase did not get adopted by programming at large. While subjective, this hints to the endemic problem _low usability_ of Prolog-like languages. In particular, our criteria for usability includes both _familiarity_ and _simplicity_.
-
-Our exploration of logic programming more-or-less relies on the assumption that a lot of the problem users have with LP languages is simply low-usability. The relation for concatenating lists is _append_ and not as expected _concat_ or _list_concat_. An implementation that tries to catch up to this will at most have both-keeping the first for backward-compatibility. The result then is that the core library is bigger than it needs to be. Even though it's huge, a relation any scripting language with a minimal library has might easily not be there. If it's-you'll find it has been added only recently. This at least shows they're aware of the issue, but doesn't change that it's an issue-otherwise they wouldn't be fixing it.
-
-A paper-I unfortunately forgot which- mentions an implementation that didn't have a predicate for subtraction. The reason being the predicate of addition did subtraction too! This kind of mentality is still had by users of the language. Why have a commonly-used predicate when another does the job?
-
-Logic programs often need a lot of variables, making them a tad verbose. This sums up the second criticism.
-
-A lot of our introduced syntax sugar has the effect of decreasing the amount of variables.
+A lot of our introduced syntax sugar has the effect of decreasing the amount of variables needed by the program.
 
 `x=double(double(2))`
 
@@ -185,7 +186,7 @@ rel p(x,x2)
 
 Some may prefer using our pseudo-imperative syntax to avoid creating a _x2_ variable.
 
-Another criticism is the perhaps excessive use of extra-logical operators. Such operators are generally considered to stray away from pure logic programming.
+_Need to use extra-logical operators when falling back from the paradigm_
 
 Cosmos provides a better facility for when one wants to leave the logic paradigm in the form of functions. Any non-logic programmer is already familiar the idea of a function. Thus, it's a very readable abstraction. In addition to that, functions exist in logic, so we're not straying from logic programming as much as one would think.
 
@@ -199,42 +200,9 @@ fun fact(x,y)
 
 A _cut_ operator may be compared to _goto_. While a control structure such as __if__ still deep down makes use of _goto_, it's usually considered a better abstraction. A procedural programmer thus favors using if-stms and while-stms. Similarly, functions could be used a better abstraction than raw non-logical operators. Of course, it's also our aim to provide ways to use pure relations effective, which by itself reduces the need for non-logical operators.
 
+_Infinite loops hinder the logical aspect of the language_
+
 Finally, it's considered a criticism of the logic paradigm that the possibility of an infinite loop exists in otherwise logical code. However, this is simply not avoidable for any programming language. The same is true for functional programming.
-
-is/2
---
-
-The Prolog _is_ predicate is another symptom of low usability in the language.
-
-- From a didactic perspective, an user is told that _=_ is the predicate for equality. You then have an _is_ predicate along with the _=_ predicate.
-- It increases the amount of global operators, which we want to avoid as a minimalist language.
-- At the same time, it obfuscates what we're really doing-using functors as arithmetics. If you really wanted to do that, the code below is enough. The intent is clearer and we avoid having an extra operator with special syntax. 
-
-```javascript
-functor(Add, Functor)
-
-calc(Add(1,2),z) //calc is a custom-made predicate 
-print(z) //3
-```
-
-- It has the side effect of making _1+1=2_ a valid result.
-
-Suffice to say, there are many reasons to deprecate the above operator.
-
-It's not Prolog!
---
-
-Any Prolog users should be aware this is not intended nor meant to be a carbon copy of Prolog as should be obvious by now. If any comparison is being made, it refers to the _non-deterministic depth-first search_ that the language is known for. Prolog is also a _tree-processing language_.
-
-For example, in Prolog the addition operator is a functor while in Cosmos it's treated as a predicate. This is what led to _is/2_ above and may have made some sense in the context of a tree-processing language-though not as a logic language.
-
-Therefore, it should be emphasized that they're _different languages_. Cosmos focuses on using _pure logic programming_ (as in, for example, miniKanren) in the context of _high-level general-purpose scripting_.
-
-Simply copying ISO-Prolog would actually bring a number issues and misses the whole point of the language. This is shown in our practical example above. As a new language that's not bound by backward-compatibility, we can give any meaning we want to our _if_ and _not_ operators so as to explore _pure logic programming_. We'd also rather name our relation _concat_ which is in line with a wider range of languages than stick with _append_, etc. As a multi-paradigm language, expecting us to favor ISO-Prolog actually makes no sense. It's akin to expecting our language to conform to ISO-Pascal. It makes no sense at all.
-
-Being usable as a Prolog alternative to an extent is definitely part of it, but that's not _all_ there is to the language. It has its own philosophy, syntax, multiple paradigms and there are influences from _other languages_ aswell. It's also not going to replace Prolog in historical value, etc.
-
-Clearly, it's our hope that a core library with increased focus on purity would provide a better basis for a logic language. Together with a changed syntax and multi-paradigm features, this might bring some life to logic programming.
 
 Experimental
 --
