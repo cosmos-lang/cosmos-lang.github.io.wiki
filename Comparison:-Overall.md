@@ -98,12 +98,22 @@ rel mortal(x)
 * Some fact-based syntax in Prolog is not transferred. However, it's still easy to construct logical relations/predicates.
 * Whitespace surprisingly goes well with LP, as it makes moving clauses around and the use of complex operators easier.
 
-A transpiler
+Cosmos is not Prolog!
 --
 
-Cosmos is currently compiled to Prolog itself. Thus, it's a "transpiler" language.
+Typically, logic programming languages tend to either,
 
-Prolog is a language that heavily benefits from a transpiler.
+* Copy Prolog and its syntax entirely, sometimes for backwards compatibility. In short, they're Prolog implementations.
+* Try to address perceived issues with the logical aspects of the language such as, for example, negation-by-failure, with a focus on pure logic programming, etc.
+
+While a lot of it is experimental, our language is the latter. It's our vision of a modern logic language built without backwards compatibility in mind. Any oldschool Prolog programmer around should've realized this by now at the moment I said it's a modern language and, just stop bothering us already. They're different languages. Cosmos is Cosmos. Cosmos is not oldschool Prolog. Our language will not make Prolog disappear. It'll still exist for enthusiasts of old languages. Stop expecting our language to be like it. It's like expecting our language to be Pascal.
+
+With that said,
+
+A further comparison
+--
+
+Cosmos' emphasis on pure logic programming by default is seen even in a factorial language.
 
 ```javascript
 rel fact(x,y)
@@ -113,30 +123,21 @@ rel fact(x,y)
 		y=x*fact(x-1)
 ```
 
-Let's take a simple factorial relation.
-
 The above code automatically makes use of _constraint logic programming_ and the _reified if_ optimization, both of which are rather recent additions to LP.
 
-A beginner programmer would have to know about each beforehand and load both libraries accordingly. Without prior knowledge and simply using the base language, it's very likely the code would be simply wrong. It's easy to commit any number of mistakes in a simple factorial.
-
-It's not impossible to use the language simply as a transpiler to Prolog. It compiles to a pure part of the language--it's so to speak a "Prolog, the good parts". This is because, although this is technically up to change, Prolog is currently used as a host language.
+A beginner programmer would have to know about each beforehand and load both libraries accordingly. Without prior knowledge and simply using the base language, it's very likely the code would be simply wrong. It's easy to commit any number of mistakes in a simple factorial. Thus, while pure logic programming is possible within Prolog, the language is not by default pure.
 
 Pure by default
 --
 
-This is also a good example of our pure-by-default philosophy. Code written in Cosmos is expected to be pure-by-default. What this means is that code written in the language should be pure (in the sense of _pure logic programming_) unless you go out of the way to make it impure instead of the reverse. In the factorial example, you don't need to load any libraries to make the code pure. 
+This is a good example of our pure-by-default philosophy. Code written in Cosmos is expected to be pure-by-default. What this means is that code written in the language should be pure (in the sense of _pure logic programming_) unless you go out of the way to make it impure instead of the reverse. In the factorial example, you don't need to load any libraries to make the code pure. 
 
 Reducing the amount of impure relations in the core language is currently a work-in-progress.
 
 Common criticisms
 --
 
-Typically, such languages tend to either,
-
-* Copy Prolog and its syntax entirely, sometimes for backwards compatibility, e.g. Ciao. In short, they're Prolog implementations.
-* Try to address perceived issues with the logical aspects of the language such as, for example, negation-by-failure, with a focus on pure logic programming, e.g, mini-kanren.
-
-While a lot of it is experimental, our language is the latter.
+This is how our language addresses common criticisms of Prolog found in literature.
 
 _How it addresses impure operators_
 
