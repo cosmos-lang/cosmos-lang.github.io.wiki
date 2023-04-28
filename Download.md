@@ -1,6 +1,6 @@
 # Installation
 
-Download the [latest release](https://github.com/cosmos-lang/cosmos-lang.github.io/files/11320145/cosmos-0.4.0.zip).
+Download the [latest release](https://github.com/cosmos-lang/cosmos-lang.github.io/files/11350694/cosmos-0.4.0.zip).
 
 ## Building
 
