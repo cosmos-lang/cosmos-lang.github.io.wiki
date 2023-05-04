@@ -39,6 +39,12 @@ person = {
 }
 ```
 
+Or...
+
+```lua
+person = {name='allison' and age=23}
+```
+
 Here we have a simple dictionary-like structure.
 
 Conclusion
@@ -59,53 +65,41 @@ In particular,
 
 * Whitespace surprisingly goes well with LP, as it makes moving clauses around and the use of complex operators easier.
 
-As a prototypal scripting language
+As a scripting language
 --
 
-Cosmos may be thought of as a scripting language that delves more into the declarative side of programming and allows the user to try functional or logic programming concepts.
+Cosmos may almost be thought of as a scripting language that delves more into the declarative side of programming and allows the user to try functional or logic programming concepts. Scripting languages have often adopted functional features. This brings us to the question; what if a scripting language endorsed it wholesale? And what about the LP side aswell?
+
+Cosmos' adherence to _scripting simplicity_ is perhaps better seen on its variable declarations.
+
+Although it adopts type-checking, its preference for the C-style `x=2` or `Number x=2` over the more complex but long-winded declarations like `let/var/val x:Number = 2` is done in order to allow for a more simple, seamless, scripting-like kind of programming found in scripting languages as they were originally intended. For scripting.
 
 ```lua
 x=2
 print(x)
 ```
 
-Cosmos' adherence to _scripting simplicity_ is perhaps better seen on its C-style declarations.
+It's only through such careful balance and design choices that such a code is possible.
 
-Its use of C-style `x=2` or `Number x=2` is a testament to how we favor a simple over long-winded declaration that are common nowadays.
+As a prototypal scripting language
+--
 
-`let/var/val x:Number = 2`
-
-
-
-```lua
-person = {
-	name='allison'
-	age=23
-}
-```
-
-Or...
-
-```lua
-person = {name='allison' and age=23}
-```
-
-It adopts the style of a modern scripting language but drops it only when necessary-for example, to explore multiparadigm programming.
+Cosmos' syntax for dictionaries may be thought of as an evolution of its prototypal design to the point where it seamlessly integrates with the language.
 
 The code below uses prototypal-style programming to encapsulate the relations _human/mortal_ in a module.
 
 ```lua
-module_={
+t={
 	rel human(x)
 		x='socrates'
 		
 	rel mortal(x)
 		human(x)
 }
-export(module_)
+export(t)
 ```
 
-The syntax sugar and whitespace avoids a lot of tedious work,
+The syntax sugar and whitespace avoids a lot of tedious work in the LP side,
 
 ```
 table.new(module0)
@@ -114,15 +108,10 @@ table.set(module1,rel mortal(x) human(x);, module_)
 export(module_)
 ```
 
-Pure-by-default
---
-
-It's not however a procedural language and uses immutable data structures. A new table or record is created rather than modifying one.
-
-Cosmos code is _pure-by-default_. Code written in Cosmos is pure in a functional and logic sense unless the user goes out of the way to use impure constructs.
-
 Common criticisms
 --
+
+As we've said, Cosmos is not Prolog. This allows us to deal away any aspects of the language that programmers may feel to be outdated such as negation-by-failure. 
 
 This is how our language addresses common criticisms of Prolog found in literature.
 
@@ -194,17 +183,14 @@ Finally, it's considered a criticism of the logic paradigm that the possibility 
 
 In fact, we make use of advances in functional and logic languages. There's even support for a [procedural style of programming](https://github.com/cosmos-lang/cosmos-lang.github.io/wiki/Pseudo-imperative-programming).
 
-Cosmos is not Prolog!
+Pure-by-default
 --
 
-Typically, logic programming languages tend to either,
+It's clear by now that Cosmos chose to focus on pure logic programming.
 
-* Copy Prolog and its syntax entirely, sometimes for backwards compatibility. In short, they're Prolog implementations.
-* Try to address perceived issues with the logical aspects of the language such as, for example, negation-by-failure, with a focus on pure logic programming, etc.
+It's not however a procedural language and uses immutable data structures. A new table or record is created rather than modifying one.
 
-While a lot of it is experimental, our language is the latter. It's our vision of a modern logic language built without backwards compatibility in mind. Any oldschool Prolog programmer around should've realized this by now at the moment I said it's a modern language and, just stop bothering us already. They're different languages. Cosmos is Cosmos. Cosmos is not oldschool Prolog. Our language will not make Prolog disappear. It'll still exist for enthusiasts of old languages. Stop expecting our language to be like it. It's like expecting our language to be Pascal.
-
-With that said,
+Cosmos code is _pure-by-default_. Code written in Cosmos is pure in a functional and logic sense unless the user goes out of the way to use impure constructs.
 
 A further comparison
 --
