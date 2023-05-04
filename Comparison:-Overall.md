@@ -44,10 +44,19 @@ Here we have a simple dictionary-like structure.
 Conclusion
 --
 
+(1), (2) and (3) attempts to emulate different styles of programming from distinct paradigms, (3) being that of a typical C-style scripting language with a specialized syntax for dictionaries akin to JSON/Objects in Javascript or tables in Lua.
+
+In doing so, it's neither of those. That's perhaps an important disclaimer. This is intentional. Cosmos is not meant to copy wholesome, for example, oldschool Prolog. There are already enough implementations of oldschool Prolog. Cosmos is not Prolog. Cosmos is Cosmos. Although we claim to improve upon it in some ways, it's not meant to be a superset of it. Neither is it an actual imperative language, despite using C-style syntax as a basis. In other words, Cosmos is its own thing.
+
+This leads to a particular combination which in many ways complements each other-sometimes the scripting aspects go well with the logical aspects or vice-versa*.
+
+In particular,
+- As a logic programming language, it adds modules, syntax sugar, types and functional features (closures and higher-order relations).
+- As a scripting language, it adds declarative constructs from logic and functional programming and focuses on exploring those. It's actually a declarative language and doesn't cheaply claim to do so.
+- It opts for _scripting simple_ C-style declarations.
+
 [...]
 
-* It's more natural for us to use _strings_ in this particular example, while Prolog uses _atoms_.
-* Some fact-based syntax in Prolog is not transferred. However, it's still easy to construct logical relations/predicates.
 * Whitespace surprisingly goes well with LP, as it makes moving clauses around and the use of complex operators easier.
 
 As a prototypal scripting language
@@ -55,7 +64,18 @@ As a prototypal scripting language
 
 Cosmos may be thought of as a scripting language that delves more into the declarative side of programming and allows the user to try functional or logic programming concepts.
 
-As a scripting language, it provides a whitespace-sensitive syntax, specialized syntax for dictionaries akin to prototypal languages and floating-point arithmetics.
+```lua
+x=2
+print(x)
+```
+
+Cosmos' adherence to _scripting simplicity_ is perhaps better seen on its C-style declarations.
+
+Its use of C-style `x=2` or `Number x=2` is a testament to how we favor a simple over long-winded declaration that are common nowadays.
+
+`let/var/val x:Number = 2`
+
+
 
 ```lua
 person = {
@@ -100,60 +120,6 @@ Pure-by-default
 It's not however a procedural language and uses immutable data structures. A new table or record is created rather than modifying one.
 
 Cosmos code is _pure-by-default_. Code written in Cosmos is pure in a functional and logic sense unless the user goes out of the way to use impure constructs.
-
-As a logic language
---
-
-Cosmos could be seen as a modern logic programming (LP) language. 
-
-In doing so, it aims to make logic programming easy by providing a variety of syntax sugar and utilities including,
-
-- Modules.
-- Types and better error-checking.
-- Functional programming (closures, higher-order relations).
-
-In fact, we make use of advances in functional and logic languages. There's even support for a [procedural style of programming](https://github.com/cosmos-lang/cosmos-lang.github.io/wiki/Pseudo-imperative-programming).
-
-Comparison with Prolog
---
-
-It's hard to avoid comparisons with Prolog as a logic programming. However, you do not need Prolog knowledge at all to use the Cosmos™ programming language. In particular, it's still its own language and uses a modern style of programming in contrast with _oldschool Prolog_. We'll try to restrict language comparisons to the respective pages. 
-
-Cosmos is not Prolog!
---
-
-Typically, logic programming languages tend to either,
-
-* Copy Prolog and its syntax entirely, sometimes for backwards compatibility. In short, they're Prolog implementations.
-* Try to address perceived issues with the logical aspects of the language such as, for example, negation-by-failure, with a focus on pure logic programming, etc.
-
-While a lot of it is experimental, our language is the latter. It's our vision of a modern logic language built without backwards compatibility in mind. Any oldschool Prolog programmer around should've realized this by now at the moment I said it's a modern language and, just stop bothering us already. They're different languages. Cosmos is Cosmos. Cosmos is not oldschool Prolog. Our language will not make Prolog disappear. It'll still exist for enthusiasts of old languages. Stop expecting our language to be like it. It's like expecting our language to be Pascal.
-
-With that said,
-
-A further comparison
---
-
-Cosmos' emphasis on pure logic programming by default is seen even in a factorial language.
-
-```javascript
-rel fact(x,y)
-	if(x=0)
-		y=1
-	else
-		y=x*fact(x-1)
-```
-
-The above code automatically makes use of _constraint logic programming_ and the _reified if_ optimization, both of which are rather recent additions to LP.
-
-A beginner programmer would have to know about each beforehand and load both libraries accordingly. Without prior knowledge and simply using the base language, it's very likely the code would be simply wrong. It's easy to commit any number of mistakes in a simple factorial. Thus, while pure logic programming is possible within Prolog, the language is not by default pure.
-
-Pure by default
---
-
-This is a good example of our pure-by-default philosophy. Code written in Cosmos is expected to be pure-by-default. What this means is that code written in the language should be pure (in the sense of _pure logic programming_) unless you go out of the way to make it impure instead of the reverse. In the factorial example, you don't need to load any libraries to make the code pure. 
-
-Reducing the amount of impure relations in the core language is currently a work-in-progress.
 
 Common criticisms
 --
@@ -225,6 +191,44 @@ A _cut_ operator may be compared to _goto_. While a control structure such as __
 _Infinite loops hinder the logical aspect of the language_
 
 Finally, it's considered a criticism of the logic paradigm that the possibility of an infinite loop exists in otherwise logical code. However, this is simply not avoidable for any programming language. The same is true for functional programming.
+
+In fact, we make use of advances in functional and logic languages. There's even support for a [procedural style of programming](https://github.com/cosmos-lang/cosmos-lang.github.io/wiki/Pseudo-imperative-programming).
+
+Cosmos is not Prolog!
+--
+
+Typically, logic programming languages tend to either,
+
+* Copy Prolog and its syntax entirely, sometimes for backwards compatibility. In short, they're Prolog implementations.
+* Try to address perceived issues with the logical aspects of the language such as, for example, negation-by-failure, with a focus on pure logic programming, etc.
+
+While a lot of it is experimental, our language is the latter. It's our vision of a modern logic language built without backwards compatibility in mind. Any oldschool Prolog programmer around should've realized this by now at the moment I said it's a modern language and, just stop bothering us already. They're different languages. Cosmos is Cosmos. Cosmos is not oldschool Prolog. Our language will not make Prolog disappear. It'll still exist for enthusiasts of old languages. Stop expecting our language to be like it. It's like expecting our language to be Pascal.
+
+With that said,
+
+A further comparison
+--
+
+Cosmos' emphasis on pure logic programming by default is seen even in a factorial language.
+
+```javascript
+rel fact(x,y)
+	if(x=0)
+		y=1
+	else
+		y=x*fact(x-1)
+```
+
+The above code automatically makes use of _constraint logic programming_ and the _reified if_ optimization, both of which are rather recent additions to LP.
+
+A beginner programmer would have to know about each beforehand and load both libraries accordingly. Without prior knowledge and simply using the base language, it's very likely the code would be simply wrong. It's easy to commit any number of mistakes in a simple factorial. Thus, while pure logic programming is possible within Prolog, the language is not by default pure.
+
+Pure by default
+--
+
+This is a good example of our pure-by-default philosophy. Code written in Cosmos is expected to be pure-by-default. What this means is that code written in the language should be pure (in the sense of _pure logic programming_) unless you go out of the way to make it impure instead of the reverse. In the factorial example, you don't need to load any libraries to make the code pure. 
+
+Reducing the amount of impure relations in the core language is currently a work-in-progress.
 
 Experimental
 --
