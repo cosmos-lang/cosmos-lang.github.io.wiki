@@ -2,6 +2,54 @@
 
 As a multi-paradigm language, Cosmos is somewhat hard to describe. It may be thought of as a scripting languages, functional and logic-functional programming.
 
+As a point of comparison, 
+
+_(1) A Prolog Tutorial_
+
+This sort of code is typically given in a Prolog tutorial.
+
+```
+human(socrates).
+human(aristotle).
+
+mortal(x) <-
+    human(x).
+```
+
+See Cosmos code below.
+
+```javascript
+rel human(x)
+    x='socrates' or x='aristotle'
+	
+rel mortal(x)
+    human(x)
+```
+
+(2) An immutable data-structure
+
+This [code](https://pastebin.com/UgQmx8kx) uses functors to mimic a more functional style of programming. It's based on Okasaki's functional data structures.
+
+(3) A dictionary
+
+```lua
+person = {
+	name='allison'
+	age=23
+}
+```
+
+Here we have a simple dictionary-like structure.
+
+Conclusion
+--
+
+[...]
+
+* It's more natural for us to use _strings_ in this particular example, while Prolog uses _atoms_.
+* Some fact-based syntax in Prolog is not transferred. However, it's still easy to construct logical relations/predicates.
+* Whitespace surprisingly goes well with LP, as it makes moving clauses around and the use of complex operators easier.
+
 As a prototypal scripting language
 --
 
@@ -70,33 +118,6 @@ Comparison with Prolog
 --
 
 It's hard to avoid comparisons with Prolog as a logic programming. However, you do not need Prolog knowledge at all to use the Cosmos™ programming language. In particular, it's still its own language and uses a modern style of programming in contrast with _oldschool Prolog_. We'll try to restrict language comparisons to the respective pages. 
-
-Syntax
---
-
-As a point of comparison,
-
-```
-human(socrates).
-human(aristotle).
-
-mortal(x) <-
-    human(x).
-```
-
-See Cosmos code below.
-
-```javascript
-rel human(x)
-    x='socrates' or x='aristotle'
-	
-rel mortal(x)
-    human(x)
-```
-
-* It's more natural for us to use _strings_ in this particular example, while Prolog uses _atoms_.
-* Some fact-based syntax in Prolog is not transferred. However, it's still easy to construct logical relations/predicates.
-* Whitespace surprisingly goes well with LP, as it makes moving clauses around and the use of complex operators easier.
 
 Cosmos is not Prolog!
 --
