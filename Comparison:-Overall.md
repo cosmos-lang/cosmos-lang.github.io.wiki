@@ -94,7 +94,9 @@ export(t)
 
 This is somewhat of a combination of prototypal-style and logic-style programming.
 
-```javascript
+This syntax may be thought of as an evolution of common prototypal languages.
+
+```
 t={
 	'p' : function(x) {
 		return x=2
@@ -103,7 +105,7 @@ t={
 export(t)
 ```
 
-```lua
+```
 t={}
 function t:p(x) do
 	return x=2
@@ -111,7 +113,7 @@ end
 export(t)
 ```
 
-This syntax may be thought of as an evolution of the above. Besides making some use of whitespace, our syntax more seamlessly integrates prototypes with the rest of the language, making it easy to make a relation and add or remove it from a table if one wants to switch paradigms. 
+Besides making some use of whitespace, our syntax more seamlessly integrates prototypes with the rest of the language, making it easy to add or remove a predicate from a dictionary/table if one wants to switch paradigms. 
 
 ```
 table.new(module0)
@@ -120,7 +122,7 @@ table.set(module1,rel mortal(x) human(x);, module_)
 export(module_)
 ```
 
-In the LP side, some repetitive code is also avoided.
+This avoids some repetitive code on the LP side aswell.
 
 Common criticisms (LP)
 --
