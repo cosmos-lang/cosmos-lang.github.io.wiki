@@ -26,11 +26,11 @@ rel mortal(x)
     human(x)
 ```
 
-(2) An immutable data-structure
+_(2) An immutable data-structure_
 
 This [code](https://pastebin.com/UgQmx8kx) uses functors to mimic a more functional style of programming. It's based on Okasaki's functional data structures.
 
-(3) A dictionary
+_(3) A dictionary_
 
 ```lua
 person = {
@@ -47,39 +47,9 @@ person = {name='allison' and age=23}
 
 Here we have a simple dictionary-like structure.
 
-Conclusion
---
+_(4) A logical module_
 
-(1), (2) and (3) attempts to emulate different styles of programming from distinct paradigms, (3) being that of a typical C-style scripting language with a specialized syntax for dictionaries akin to JSON/Objects in Javascript or tables in Lua.
-
-In doing so, it's neither of those. That's perhaps an important disclaimer. This is intentional. Cosmos is not meant to copy wholesale, for example, oldschool Prolog. Doing so would in fact inhibit our exploration of the paradigm more than anything, and it's not like the other language will disappear either from us doing so. There are already enough implementations of oldschool Prolog. Cosmos is not Prolog. Cosmos is Cosmos. Although we claim to improve upon it in some ways, it's not meant to be a superset of it. Neither is it an actual imperative language, despite using C-style syntax as a basis. In other words, Cosmos is its own thing.
-
-This leads to a particular combination which in many ways complements each other-sometimes the scripting aspects go well with the logical aspects or vice-versa.
-
-In particular,
-- As a logic programming language, it adds modules, syntax sugar, types and functional features (closures and higher-order relations). Such features are not in fact present in a typical logic language.
-- As a scripting language, it adds declarative constructs from logic and functional programming and focuses on exploring those. It's actually a declarative language and doesn't cheaply claim to be so.
-
-As a scripting language
---
-
-Cosmos may almost be thought of as a scripting language that delves more into the declarative side of programming and allows the user to try functional or logic programming concepts. Scripting languages have often adopted functional features. This brings us to the question; what if a scripting language endorsed it wholesale? And what about the LP side aswell?
-
-Cosmos' adherence to _scripting simplicity_ is perhaps better seen on its variable declarations.
-
-Although it adopts type-checking, its preference for the C-style `x=2` or `Number x=2` over the more complex but long-winded declarations like `let/var/val x:Number = 2` is done in order to allow for a more simple, seamless, scripting-like kind of programming found in scripting languages as they were originally intended. For scripting.
-
-```lua
-x=2
-print(x)
-```
-
-It's only through such careful balance and design choices that such a code is possible.
-
-As a prototypal language
---
-
-Here we encase the relations from example (1) in a module.
+Here we combine a logical style (1) with a prototypal-style of programming found in quite a few C-style scripting languages (3).
 
 ```lua
 t={
@@ -92,9 +62,7 @@ t={
 export(t)
 ```
 
-This is somewhat of a combination of prototypal-style and logic-style programming.
-
-This syntax may be thought of as an evolution of common prototypal languages.
+This syntax may be thought of as an evolution of common prototypal languages-where a function is encased within a module, as seen below.
 
 ```
 t={
@@ -113,18 +81,41 @@ end
 export(t)
 ```
 
-Besides making some use of whitespace, our syntax more seamlessly integrates prototypes with the rest of the language, making it easy to add or remove a predicate from a dictionary/table if one wants to switch paradigms. 
+Besides making some use of whitespace, our syntax quite seamlessly integrates prototypes with the rest of the language, with the syntax sugar avoiding a lot of work that would be required from a LP language to use dictionaries in order to create first-class logical modules. 
 
+Conclusion
+--
+
+(1), (2) and (3) attempts to emulate different styles of programming from distinct paradigms, (3) being that of a typical C-style scripting language.
+
+In doing so, it's neither of those. That's perhaps an important disclaimer. This is intentional. Cosmos is not meant to copy wholesale, for example, oldschool Prolog. Doing so would in fact inhibit our exploration of the paradigm more than anything, and it's not like the other language will disappear either from us doing so. There are already enough implementations of oldschool Prolog. Cosmos is not Prolog. Cosmos is Cosmos. Although we claim to improve upon it in some ways, it's not meant to be a superset of it. Neither is it an actual imperative language, despite using C-style syntax as a basis. In other words, Cosmos is its own thing. It's in some ways pragmatic and in others experimental.
+
+This leads to a particular combination which in many ways complements each other-sometimes the scripting aspects go well with the logical aspects or vice-versa.
+
+In particular,
+- As a logic programming language, it adds modules, syntax sugar, types and functional features (closures and higher-order relations). Such features are not in fact present in a typical logic language.
+- As a scripting language, it adds declarative constructs from logic and functional programming and focuses on exploring those.
+- It's actually a declarative language and doesn't cheaply claim to be so.
+
+As a scripting language
+--
+
+Cosmos may almost be thought of as a scripting language that delves more into the declarative side of programming and allows the user to try functional or logic programming concepts. Scripting languages have often adopted functional features. This brings us to the question; what if a scripting language endorsed it wholesale? And what about the LP side aswell?
+
+Cosmos' adherence to _scripting simplicity_ is perhaps better seen on its variable declarations.
+
+Although it adopts type-checking, its preference for the C-style `x=2` or `Number x=2` over the more complex but long-winded declarations like `let/var/val x:Number = 2` is done in order to allow for a more simple, seamless, scripting-like kind of programming found in scripting languages as they were originally intended. For scripting.
+
+```lua
+x=2
+print(x)
 ```
-table.new(module0)
-table.set(module0,rel human(x) x='socrates';, module1)
-table.set(module1,rel mortal(x) human(x);, module_)
-export(module_)
-```
 
-This avoids some repetitive code on the LP side aswell.
+We purposefully avoid a few common criticisms of those, however, such as _global-by-default variables_, in order to get away with such code.
 
-Common criticisms (LP)
+It's only through such careful balance and design choices that such a code is possible.
+
+As a logic language (LP)
 --
 
 As we've said, Cosmos is not Prolog. This lack of backwards-compatibility allows us to deal away any aspects of the language that programmers may feel to be outdated such as negation-by-failure. 
