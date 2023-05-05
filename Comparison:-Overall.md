@@ -52,18 +52,13 @@ Conclusion
 
 (1), (2) and (3) attempts to emulate different styles of programming from distinct paradigms, (3) being that of a typical C-style scripting language with a specialized syntax for dictionaries akin to JSON/Objects in Javascript or tables in Lua.
 
-In doing so, it's neither of those. That's perhaps an important disclaimer. This is intentional. Cosmos is not meant to copy wholesome, for example, oldschool Prolog. There are already enough implementations of oldschool Prolog. Cosmos is not Prolog. Cosmos is Cosmos. Although we claim to improve upon it in some ways, it's not meant to be a superset of it. Neither is it an actual imperative language, despite using C-style syntax as a basis. In other words, Cosmos is its own thing.
+In doing so, it's neither of those. That's perhaps an important disclaimer. This is intentional. Cosmos is not meant to copy wholesale, for example, oldschool Prolog. Doing so would in fact inhibit our exploration of the paradigm more than anything, and it's not like the other language will disappear either from us doing so. There are already enough implementations of oldschool Prolog. Cosmos is not Prolog. Cosmos is Cosmos. Although we claim to improve upon it in some ways, it's not meant to be a superset of it. Neither is it an actual imperative language, despite using C-style syntax as a basis. In other words, Cosmos is its own thing.
 
-This leads to a particular combination which in many ways complements each other-sometimes the scripting aspects go well with the logical aspects or vice-versa*.
+This leads to a particular combination which in many ways complements each other-sometimes the scripting aspects go well with the logical aspects or vice-versa.
 
 In particular,
 - As a logic programming language, it adds modules, syntax sugar, types and functional features (closures and higher-order relations). Such features are not in fact present in a typical logic language.
 - As a scripting language, it adds declarative constructs from logic and functional programming and focuses on exploring those. It's actually a declarative language and doesn't cheaply claim to be so.
-- It opts for _scripting simple_ C-style declarations.
-
-[...]
-
-* Whitespace surprisingly goes well with LP, as it makes moving clauses around and the use of complex operators easier.
 
 As a scripting language
 --
@@ -84,9 +79,7 @@ It's only through such careful balance and design choices that such a code is po
 As a prototypal language
 --
 
-Cosmos' syntax for dictionaries may be thought of as an evolution of its prototypal design to the point where it seamlessly integrates with the language.
-
-The code below uses prototypal-style programming to encapsulate the relations _human/mortal_ in a module.
+Here we encase the relations from example (1) in a module.
 
 ```lua
 t={
@@ -99,7 +92,26 @@ t={
 export(t)
 ```
 
-The syntax sugar and whitespace avoids a lot of tedious work in the LP side,
+This is somewhat of a combination of prototypal-style and logic-style programming.
+
+```javascript
+t={
+	'p' : function(x) {
+		return x=2
+	}
+}
+export(t)
+```
+
+```lua
+t={}
+function t:p(x) do
+	return x=2
+end
+export(t)
+```
+
+This syntax may be thought of as an evolution of the above. Besides making some use of whitespace, our syntax more seamlessly integrates prototypes with the rest of the language, making it easy to make a relation and add or remove it from a table if one wants to switch paradigms. 
 
 ```
 table.new(module0)
@@ -107,6 +119,8 @@ table.set(module0,rel human(x) x='socrates';, module1)
 table.set(module1,rel mortal(x) human(x);, module_)
 export(module_)
 ```
+
+In the LP side, some repetitive code is also avoided.
 
 Common criticisms (LP)
 --
