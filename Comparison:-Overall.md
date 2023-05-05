@@ -57,8 +57,8 @@ In doing so, it's neither of those. That's perhaps an important disclaimer. This
 This leads to a particular combination which in many ways complements each other-sometimes the scripting aspects go well with the logical aspects or vice-versa*.
 
 In particular,
-- As a logic programming language, it adds modules, syntax sugar, types and functional features (closures and higher-order relations).
-- As a scripting language, it adds declarative constructs from logic and functional programming and focuses on exploring those. It's actually a declarative language and doesn't cheaply claim to do so.
+- As a logic programming language, it adds modules, syntax sugar, types and functional features (closures and higher-order relations). Such features are not in fact present in a typical logic language.
+- As a scripting language, it adds declarative constructs from logic and functional programming and focuses on exploring those. It's actually a declarative language and doesn't cheaply claim to be so.
 - It opts for _scripting simple_ C-style declarations.
 
 [...]
@@ -81,7 +81,7 @@ print(x)
 
 It's only through such careful balance and design choices that such a code is possible.
 
-As a prototypal scripting language
+As a prototypal language
 --
 
 Cosmos' syntax for dictionaries may be thought of as an evolution of its prototypal design to the point where it seamlessly integrates with the language.
@@ -108,10 +108,10 @@ table.set(module1,rel mortal(x) human(x);, module_)
 export(module_)
 ```
 
-Common criticisms
+Common criticisms (LP)
 --
 
-As we've said, Cosmos is not Prolog. This allows us to deal away any aspects of the language that programmers may feel to be outdated such as negation-by-failure. 
+As we've said, Cosmos is not Prolog. This lack of backwards-compatibility allows us to deal away any aspects of the language that programmers may feel to be outdated such as negation-by-failure. 
 
 This is how our language addresses common criticisms of Prolog found in literature.
 
@@ -215,6 +215,17 @@ Pure by default
 This is a good example of our pure-by-default philosophy. Code written in Cosmos is expected to be pure-by-default. What this means is that code written in the language should be pure (in the sense of _pure logic programming_) unless you go out of the way to make it impure instead of the reverse. In the factorial example, you don't need to load any libraries to make the code pure. 
 
 Reducing the amount of impure relations in the core language is currently a work-in-progress.
+
+As a functional language
+--
+
+Logic and functional programming share many similarities. Immutability is the default in a logic language and due to following a logic paradigm, those automatically carry over. Features that don't are brought in. Some may call this, maybe, logic-functional. I say it's simply to be called a logic language. FP languages happened to stumble upon higher-orderness first as a historical accident but that's it. It's a pointless discussion. 
+
+It's not overzealous about side-effects to the point of forbidding the user from using a _print_ statement in a _hello world_ program, as that would go against being a good scripting language. It does then allow some impure I/O.
+
+It's a misplaced priority. Immutable variables and data structures are much more important in comparison to the worry that the user becomes corrupted over their _hello world_ program, which fades in irrelevancy if the program so much as uses a graphical interface.
+
+It acknowledges some forms of side-effects are not avoidable. The user may after all use the host interface and call an impure host function. It's a pure language, however, in that it encourages pure styles of programming. Its focus on pure programming may lead sane individuals to refrain from calling it an imperative language.
 
 Experimental
 --
