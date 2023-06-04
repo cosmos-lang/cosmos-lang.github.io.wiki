@@ -67,9 +67,9 @@ Custom Types
 Modes
 --
 
-Modes are like types for logic programming. Cosmos™ provides two modes, rel and fn (or fun). The latter essentially lets the user make a function.
+Modes are like types for logic programming. Cosmos™ provides two modes, rel and function (or fun). The latter essentially lets the user make a function.
 
-This is simplified compared to modes in other LP languages as there's an intuitive and practical focus. It's based on the assumption that the programmer will either follow a pure logical style (in which case they may use _rel_) or needs to fall back from that (in which case _fn_ is enough). For simplicity, it ignores other, more specific cases, although more modes can be added if the need arises.
+This is simplified compared to modes in other LP languages as there's an intuitive and practical focus. It's based on the assumption that the programmer will either follow a pure logical style (in which case they may use _rel_) or needs to fall back from that (in which case _function_ is enough). For simplicity, it ignores other, more specific cases, although more modes can be added if the need arises.
 
 In Cosmos, a function is essentially a relation that's constrained and has limited behavior. A relation built with _rel_ is unconstrained.
 
@@ -98,7 +98,7 @@ rel multiple(x,y)
 rel odd(x)
 	x%1=0
 
-fn main()
+function main()
 	print('type a number')
 	io.write('> ')
 	io.read(x)
