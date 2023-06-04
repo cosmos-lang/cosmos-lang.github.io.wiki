@@ -179,29 +179,41 @@ _Logical interpretation_
 Negation-by-delayal
 --
 
-Although the working of _or/and_ is simple, there's still some debate on the ideal way to implement _not_ (and consequently _if_). An interested reader may look up to associated criticisms of its early implementation as negation-by-failure, showing how a naive implementation of this operator may be unsound. 
+Although the working of _or/and_ is simple, there's still some debate on the ideal way to implement negation (and consequently conditionals, which make use of them). There's to our knowledge no perfect way to deal with the mechanism of logical negation when its argument is not ground, i.e. fully instantiated. The statement _not p(2)_ is easy to evaluate but _not p(x)_ has to delay evaluation until _x_ is ground and give an empty _true_ (or _unknown_) result.[1] This might change in the future if alternatives show up, otherwise it'll become our implementation.[2]
 
-We then turn to the next-best alternative; a statement is delayed until its variables are fully instantiated, at which time it can be properly evaluated.
+In summary,
+1. If the statement is simple inequality, it's reversed, e.g. _not x<=1_ becomes _x>1_.
+2. If the statement is akin to _p(x)_, evaluation of _p_ is delayed until _x_ is ground.
+3. In a if-stm, if the condition is simple equality, e.g. _x=1_, the _reified if_ optimization is used. This incidentally avoids any use of _not_.
 
-Therefore, Cosmos currently uses the next best implementation; negation-by-delayal. The evaluation of a statement _not p(x)_ is delayed until the parameters of _p_ are instantiated. If the statement is a simple arithmetic equation, it's reversed, e.g. _not x<=1_ becomes _x>1_.
+Delaying a statement may at times cause problems, which is why a few alternatives are offered.
 
-The motivation for a delaying mechanism is simple.
+_functions_
 
-"If a MU-PROLOG program returns some answer, you can be confident that it is correct." - An Introduction to MU-PROLOG
-
-This by itself is a huge improvement over the earlier implementation.
-
-We'll in fact listen to any proposals one may have for different implementations of _not/if_.
-
-Logic programmers also have the option of implementing negative statements manually.
-
-_Example_
+Typically, in a procedural language, the problem is avoided entirely by not allowing non-grounded variables.
 
 ```
-> not p(x) //delayed
-| true
-> not p(2)
-| false
+function q(x)
+	...
+	if(not p(x))
+		...
+q(2)
 ```
 
-The statement _not p(x)_ was only deemed true as a matter of course. We're in fact delaying the evaluation of _p(x)_ as _x_ is not instantiated. Meanwhile _p(2)_ is without a doubt true, making _not p(2)_ false.
+In summary, the programmer might encase use of _not_ inside a function (see [[Static-Checks]]). A function will use procedural mechanisms for both _not_ and _if_. The compiler will ideally check if parameters are ground.
+
+_manual implementation_
+
+It goes without saying but logic programmers have the option of implementing negative statements manually.
+
+```
+rel is_two(x)
+	x=2
+rel non_two(x)
+	x!=2
+```
+
+A relation _non_two_ is implemented manually as a negation of _is_two_.
+
+[1] This is the MU-Prolog approach. _"If a MU-PROLOG program returns some answer, you can be confident that it is correct."_ - An Introduction to MU-PROLOG.
+[2] On the todo list is allowing the user some form of constructive negation and error-checking functions.
