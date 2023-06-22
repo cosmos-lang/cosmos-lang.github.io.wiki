@@ -112,4 +112,4 @@ Some examples may illustrate the idea.
 | true
 ```
 
-Note that our constructs are declarative only as long as we use declarative statements. A lot of our examples are in fact procedural, and we allow some amount of procedural programming in the language such as _print_, which is essentially procedural as it's a command that performs I/O. Some programmers worry too much about forbidding any kind of procedural programming in a declarative language when it's not possible to do so-although more declarative ways of doing I/O exist for those interested.
+Note that our constructs are declarative only as long as we use declarative statements. A lot of our examples are in fact procedural, and we allow some amount of procedural programming in the language such as _print_, essentially a command that performs I/O. Some programmers worry too much about forbidding any kind of procedural programming in a declarative language when it's not possible to do so-although more declarative ways of doing I/O exist for those interested.
