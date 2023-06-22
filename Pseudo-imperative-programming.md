@@ -1,4 +1,13 @@
 
+Procedural programming
+--
+
+The aim of our following constructs is naturally to allow the user to program in a style that's natural in procedural programming, an imperative style programming, although in a self-contained manner. The procedural interpretation of our _while_ statement thus clearly mimics the _while_ statement of procedural languages. This allows the user to try a variety of programming styles even while keeping the code's logic or functional properties.
+
+_Imperative programming: code is a recipe of instructions. The interpreter will execute these instructions in order. Variables are cells that can be set to different values._
+
+_Procedural programming: in addition to the above, code may contain control structures such as 'if' or 'while' that change the flow of execution._
+
 while
 ----
 
@@ -34,11 +43,71 @@ The term _i_ by itself is then the current value, or, if no loop exists, the fin
 
 In the context of a while statement, we're saying there's a _next_ point in which a different value will be held. In our example, the variable is increased each time, meaning that the condition eventually stops holding.
 
-Procedural programming
---
+for
+---
 
-The aim of our construct is naturally to allow the user to program in a style that's natural in procedural programming, an imperative style programming, although in a self-contained. The procedural interpretation of the code thus clearly mimics that of the _while_ statement of procedural languages. This allows the user to try a variety of programming styles even while keeping the code's logic or functional properties.
+The classic for-statement is simply an extension of the _while_ statement. It's perhaps not necessary, but we thought best to include it.
 
-_Imperative programming: code is a recipe of instructions. The interpreter will execute these instructions in order. Variables are cells that can be set to different values._
+```javascript
+for(init i=1; i<6; next i=1+i;)
+	print(i)//1,2,3,4,5
+print(i)//6
+```
 
-_Procedural programming: in addition to the above, code may contain control structures such as 'if' or 'while' that change the flow of execution._
+The only difference is that we made the parts of code concerned with iteration clear by placing them separate from the body; our variable iterates from 1 to 5, increasing by 1 each time, and it is written.
+
+Generic for
+---
+
+A simple way to do so is also by using a generic mechanism.
+
+```javascript
+range=math.range
+for(x in range(1,6))
+	print(x)//1,2,3,4,5
+```
+
+The relation _range_ is used to iterate through 1 to 6.
+
+```javascript
+for(x in [1,2,3])
+	print(x)//1,2,3
+```
+
+We may also incidentally move through any data structure in such a way, as long as an iteration mechanism is provided for them.
+
+Some
+---
+
+It's curious that we started by mimicking procedural languages, and arrived at a way of expressing what are essentially logic idioms. Consider,
+
+```
+for(x in l)
+	human(x)
+```
+
+```
+some(x in l)
+	human(x)
+```
+
+This expresses that _all x are human_ or _some x are human_, respectively.
+
+
+|Operator | Idiom
+--- | --- |
+|for| "For all x, x is y" (All X are Y.)
+|some| "There is at least one x, such that x is y" (Some X are Y.)
+
+Some examples may illustrate the idea.
+
+```javascript
+>for(x in [1,2,3]) odd(x)
+| false
+>some(x in [1,2,3]) odd(x)
+| true
+>for(x in {1,1,1}) x=1
+| true
+>some(x in {2,1,1}) x=1
+| true
+```
