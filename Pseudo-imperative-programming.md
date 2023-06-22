@@ -96,8 +96,8 @@ This expresses that _all x are human_ or _some x are human_, respectively.
 
 |Operator | Idiom
 --- | --- |
-|for| "For all x, x is y" (All X are Y.)
-|some| "There is at least one x, such that x is y" (Some X are Y.)
+|for| _"For all x, x is y"_ (All X are Y.)
+|some| _"There is at least one x, such that x is y"_ (Some X are Y.)
 
 Some examples may illustrate the idea.
 
@@ -111,3 +111,5 @@ Some examples may illustrate the idea.
 >some(x in {2,1,1}) x=1
 | true
 ```
+
+Note that our constructs are declarative only as long as we use declarative statements. A lot of our examples are in fact procedural, and we allow some amount of procedural programming in the language such as _print_, which is essentially procedural as it's a command that performs I/O. Some programmers worry too much about forbidding any kind of procedural programming in a declarative language when it's not possible to do so-although more declarative ways of doing I/O exist for those interested.
