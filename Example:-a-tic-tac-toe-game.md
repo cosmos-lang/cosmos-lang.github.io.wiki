@@ -32,7 +32,7 @@ rel empty(board,x,y)
 
 As we use a single array, a calculation is made to convert coordinates like x=0, y=1 to the element numbered 3 in the array.
 
-If you _get_ the string `' '`, naturally it means the board is empty.
+If you get the string `' '`, naturally it means the board is empty.
 
 Drawing the Board
 --
@@ -85,9 +85,9 @@ There's _some_ column such that every tile in it has a piece,
 There's _some_ line such that every tile in it has a piece,
 ```
 
-This leaves checking diagonals and so on.
+This leaves checking diagonals.
 
-```
+```javascript
 	case //check the 0-2, 1-1, 2-2 diagonal
 		for(pos in range(0,2))
 			get(board,pos,pos,piece)
@@ -102,9 +102,66 @@ We may end with the declaration that `piece!=' '`. That is, we'll not declare a 
 
 However, in this example we call _win_ with an argument for piece, so that in any case it won't spot the empty tile.
 
+AI
+--
+
+```javascript
+//ai
+//_(board,x,y)
+rel leftmost(x)
+	x=0 or x=1 or x=2
+	
+rel _default(board,x,y)
+	leftmost(x) and leftmost(y)
+	empty(board,x,y)
+
+function _player(board,x,y)
+	print('> input line:')
+	y=math.stringToNumber(io.read())-1
+	print('> input column:')
+	x=math.stringToNumber(io.read())-1
+	if(not empty(board,x,y))//print([x,y])
+		throw('invalid move')
 ```
+
+Here we have the chance to explore AI programming, although on a basic level.
+
+_the AI interface_
+
+We decide that an AI function or predicate may look at a `board` and decides on a `x,y` position which is its move. That's the AI's interface. Any function or predicate with board and position as parameters may thus be an AI.
+
+_the simplest AI_
+
+Our _default_ AI is maybe the simplest. It's actually simply a declarative logic-style definition of what a move is and it works because this is a declarative logic language.
+
+```
+x is either 0, 1 or 2.
+y is either 0, 1 or 2.
+The position x,y is empty.
+```
+
+It states that x/y are either 0, 1 or 2 and that it's possible to move there. It'll therefore pick the first available move.
+
+This is of course not the greatest AI, and the programmer is invited to improve on it.
+
+_a random AI_
+
+An AI that picks an available move randomly. A simple random number generator is provided by `math.random`.
+
+_an optimal AI_
+
+An optimal AI could be done by looking at all possible choices one by one and picking an optimal move, i.e. one that wins the game, or draws if that's not possible. It's possible to do this in a tic-tac-toe game, but it's too resource-intensive for a more complex on. It's not necessarily good to make such an AI as it'll give the player no chance to win.
+
+_the player_
+
+The player is asked what move to make. The player inputs a move in typical 1-indexing, and this is converted to 0-indexing for the program.
+
+The main functions
+--
+
+```javascript
 rel move(board, p, board2)
-	p.ai(board, x, y)//todo get(p,'ai') not checked
+	p.ai(board, x, y)
 	set(board,board2,x,y,p.piece)
 	
 function game(board,p1,p2,turn)
@@ -117,10 +174,37 @@ function game(board,p1,p2,turn)
 	else
 		io.writeln('')
 		io.writeln(str('turn '+turn))
-		once move(board,p1,board2)
-		//wait()
+		move(board,p1,board2)
 		draw(board2)
 		game(board2,p2,p1,turn+1)
 ```
+
+From now on, we proceed with the main function of the game.
+
+It's important to declare a `function` whenever,
+* Procedural code is used. `io` and `throw` is procedural code.
+* It's the main function of a procedural program, and thus doesn't need relational behaviour (i.e. the _game_ function). 
+
+In addition, relational negation (and thus if-elses) is still limited, and by declaring functions we circumvent the problem. Although, if we're using a conditional procedurally as we're doing it's already not relational code.
+
+On the other hand, we managed to contain the procedural parts to our main function-_game_-which then calls the relational code, and to the player AI, leaving most of the program code declarative. This is the classical approach to making a declarative program, as even if you're making a declarative program, a lot of code you have to use might be procedural.
+
+```javascript   
+p1={
+    piece='X'
+    ai=_default
+}
+p2={
+    piece='O'
+    ai=_player//_default
+}
+ 
+board=_board
+game(board,p1,p2,1)
+```
+
+Finally, we define the players.
+
+If we want to explore logic programming, one may set both AIs to _default. The AIs should extensively go through _every_ possible game of tic-tac-toe if asked.
 
 You may see the full code at the URL: https://pastebin.com/n1ByALVd
