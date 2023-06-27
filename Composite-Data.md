@@ -8,18 +8,18 @@ We start with a declaration.
 functor(F, Functor)
 ```
 
-By using the special relation _functor_, we declare that _F_ is a functor, or rather, it's what will be used to make functors. We can now make functors with the name/label _F_.
+By using the special relation _functor_, we declare that _F_ is a functor, or rather, that it'll be used to make functors.
 
 ```
 F(1, 2) = F(1, a)
 print(a) //2
 ```
 
-Functors are a kind of composite data. They are what some languages call a _tuple_.
+Functors are a kind of composite data. Some may call it a _tuple_.
 
 If `1` or `'hello'` is a single value, `F(1,'hello')` is a value made from combining both. 
 
-We made two functors. Since they are equal to each other, we can also conclude that its values are. Hence, `a=2`.
+Since the two functors we made were said to be equal to each other, we could conclude that `a=2`.
 
 A Practical Example
 ---
@@ -38,15 +38,15 @@ bob = Person('bob', 23)
 
 We have made the convention that the first two fields of `Person` stand for name and age, though if needed we could have included more fields. This allows us to make programs about one or more persons!
 
-This is not the only way we could represent a person, of course. Cosmos™ has _objects_ aswell, which are very similar in that sense! We'll cover them later.
+This is not the only way we could represent a person, as will be shown later.
 
 Tuple
 ---
 
-If we simply want to group things together, any functor is enough. We may use a _F_ or _Tuple_ functor for this.
+If we simply want to group things together, any functor is enough. We may call a functor for general use _T_ standing for _tuple_.
 
 ```lua
-> Tuple(x,1) = Tuple('x', y)
+> T(x,1) = T('x', y)
 | x='x' and y=1
 ```
 
@@ -104,13 +104,13 @@ l = Cons(1, Cons(2, Cons))
 Data Structures in Cosmos
 ---
 
-The default data structures provided by the language have been chosen to address a common pattern. Declarative languages, specially old ones, traditionally focus on functor-like data (lists and functors) over table-like data (tables/dictionaries, arrays, objects). Conversely, imperative languages will ignore lists and functors.
+The default data structures provided by the language have been chosen to address a common pattern. Declarative languages, specially old ones, traditionally focus on 'functor-like data' (lists and trees) over 'table-like data' (dictionaries, arrays, objects). Conversely, imperative languages will ignore lists and trees, providing an array or dictionary.
 
-The above is only a general observation. It doesn't mean declarative languages have no dictionaries. However, they often lacked dedicated syntax for them, documentation, etc. There's a clear bias and such a bias can influence how programmers use a language.
+The above is only a general observation. It doesn't mean to imply declarative languages have no dictionaries. The bias is more pronounced when looking at old languages. An old functional language might often specialize on lists, then fail to offer dedicated syntax for arrays. An imperative language will easily provide arrays, etc. 
 
-The goal was to provide support for any style of programming. A programmer can use tables much like they would in an imperative language, but they can make use of functors aswell.
+The goal with our main data structures was to avoid such a bias and provide support for any style of programming. Functors offer a 'functional' and tables offer an 'imperative' style of programming, so-to speak.
 
-Because of their extensive use, functors and tables have been chosen to be important data structures in cosmos. Nevertheless, the programmer can use those to implement their own structures if they need more specialization as is the point of user-made libraries.
+Nevertheless, the programmer can choose to implement their own structures (whether using tables/functors or the host language directly) if they need more specialization as user-made libraries. This is important for those who may prefer a more comprehensive approach.
 
 Why Tables?
 ----
