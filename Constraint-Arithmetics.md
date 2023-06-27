@@ -23,17 +23,14 @@ _Procedural interpretation_
 
 The constraint system takes care to store relevant statements as _constraints_. If the system sees that a stored constraint was contradicted, evaluation may fail.
 
-How do we implement arithmetics?
+Arithmetics
 ---
 
-* Floating-points only.
-* CLP for reals.
+Cosmos uses both floating-point and constraint arithmetic as its default.
 
-There are many known constraint systems. However, most would not work well as the default arithmetics. CLP(FD) is limited to integers. Thus, Cosmos uses CLP for Reals[1].
+A lot of constraint systems would not work well as a general-purpose arithmetic. For example, CLP(FD) is limited to integers. Thus, Cosmos uses CLP for Reals[1].
 
-The decision to use floating-points as the default number type has worked fine for quite a few scripting languages. For a high-level logic-based scripting language, it's not particularly an issue. Furthermore, we avoid the more pressing issue of mixing constraint systems.
-
-However, one can use other systems by calling the host language.
+The use of floating-point arithmetic works for a high-level logic-based scripting language and we avoid the more pressing issue of mixing constraint systems.
 
 [1] As far as we know, CLP for Reals goes back to Prolog III. See http://prolog-heritage.org/en/ph30.html. Many advances in LP that we use were already proposed in Prolog III and NU-Prolog.
 
@@ -42,35 +39,29 @@ How does it differ from common languages?
 
 In a regular language, `x>5` would fail if _x_ is not instantiated.
 
-If _x_ is instantiated, it should behave the same as any non-CLP language. This is also important; you're still able to opt-out of CLP by simply instantiating variables. This is partly what motivated us to have CLP as the default arithmetics.
+If _x_ is instantiated, it should behave the same as any non-CLP language. Thus, our exploration of CLP arithmetics.
 
-Although there are quite a few CLP libraries around, even constraint languages usually default to classic arithmetics. Classic arithmetic is impure. In a sense this is like begging the user to make programs that are impure in a relational sense, i.e. incorrect. Thus our exploration of CLP arithmetics. A relation in our language should be pure by default.
+An `x=1-y` expression is automatically interpreted to be a constraint. An user does not need to load any special CLP library in order to avoid using impure arithmetic. A relation in our language is pure by default.
 
 Adding strings
 --
 
-It's possible to concatenate string types using addition. This usually requires the function _str_ (see section below).
+Addition is not solely reserved for numbers. It may be used to concatenate strings, lists and arrays.
 
 ```
 s='1'+'b'
 print(s) //'1b'
+print([1]+[2]) //[1,2]
 ```
 
-Coercion and Casting
+The operator `+` depends on type. This is not true for the other arithmetic operators.
+
+Coercion and Casting [semi-deprecated]
 --
 
-Let's do some addition.
+The special functions _num_ and _str_ will forcefully compute an arithmetic expression into a number or string. As this is generally done automatically, new code may not need to make use of these functions.
 
-```
-x=1+y
-s=''+s2
-print(x) //1+y
-print(s) //''+s2
-```
-
-Because the addition is done with an uninstantiated variable, the result is a stray arithmetic expression, `1+y`. 
-
-Such expressions are usually taken care of by the language, but in case they aren't, you can force them with special functions _num_ and _str_. This will turn any stray arithmetic expressions into a simple number or string. If it's not possible to turn them into an atomic expression, a runtime error is given. This is akin to _casting_ in procedural languages.
+If it's not possible to turn them into an atomic expression, a runtime error is given. This is akin to _casting_ in procedural languages.
 
 ```
 print(num(x)) //this will lead to a runtime error, as y is not known
