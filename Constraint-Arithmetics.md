@@ -59,14 +59,12 @@ The operator `+` depends on type. This is not true for the other arithmetic oper
 Coercion and Casting [semi-deprecated]
 --
 
-The special functions _num_ and _str_ will forcefully compute an arithmetic expression into a number or string. As this is generally done automatically, new code may not need to make use of these functions.
+The special functions _num_ and _str_ will forcefully turn an expression into a number or string. This is not entirely unlike _casting_. As this is generally done automatically, new code may not need to make use of these functions.
 
-If it's not possible to turn them into an atomic expression, a runtime error is given. This is akin to _casting_ in procedural languages.
+If it is not possible to do so, a runtime error is given. 
 
 ```
-print(num(x)) //this will lead to a runtime error, as y is not known
+print(num(x+1)) //this may lead to a runtime error, e.g. if x is not instantiated
 ```
 
-The same will happen to `str(s)`.
-
-The function _int_ also converts any floating-points to integers. This is usually done for interaction with host languages.
+The function _int_ converts any floating-points to integers. This is usually done for interaction with host languages.
