@@ -185,11 +185,11 @@ It's important to declare a `function` whenever,
 * Procedural code is used. `io` and `throw` is procedural code.
 * It's the main function of a procedural program, and thus doesn't need relational behaviour (i.e. the _game_ function). 
 
-In addition, relational negation (and thus if-elses) is still limited, and by declaring functions we circumvent the problem. Although, if we're using a conditional procedurally as we're doing it's already not relational code.
+In addition, we avoid any complications that may arise from the use of relational negation or relational if-else. Although, if we're using conditionals procedurally as we're doing, it's already not relational code.
 
-On the other hand, we managed to contain the procedural parts to our main function-_game_-which then calls the relational code, and to the player AI, leaving most of the program code declarative. This is the classical approach to making a declarative program, as even if you're making a declarative program, a lot of code you have to use might be procedural.
+On the other hand, we managed to contain the procedural parts to a few functions: _game_ which is essentially our main function and the player. This is the classical approach to making a declarative program, as even if you're making a declarative program, a lot of code you have to use might be procedural. That is, you make most of the program code declarative but call it through a procedural main function that uses I/O, etc. so as to interface the program with the user. 
 
-```javascript   
+```javascript
 p1={
     piece='X'
     ai=_default
@@ -205,6 +205,39 @@ game(board,p1,p2,1)
 
 Finally, we define the players.
 
-If we want to explore logic programming, one may set both AIs to _default. The AIs should extensively go through _every_ possible game of tic-tac-toe if asked.
-
 You may see the full code at the URL: https://pastebin.com/n1ByALVd
+
+Adding UI
+--
+
+One may want to expand the program to use a graphical user-interface, such as by using the [Space](https://cosmos-lang.github.io/space/space.html) framework.
+
+Exploring logic programming further
+--
+
+If we want to explore logic programming, one may set both AIs to _default.
+
+```javascript
+rel pause()
+	print('> ')
+	c::ioread(x)
+...
+p2={
+    piece='O'
+    ai=_default
+}
+...
+game(board,p1,p2,1)
+pause()
+false //the program will fail and search other possible moves 
+```
+
+Simply adding `false` to the end will make the program fail, thus search for other ways the game could've gone. The AIs should extensively go through _every_ possible game of tic-tac-toe.
+
+In the URL, we've made even this impossible and the program will simply fail, as we've added the line.
+
+```
+once move(board,p1,board2)
+```
+
+`move` is _correctly_ set to run once regardless of the non-deterministic AI in order to better work as a procedural function.
