@@ -75,7 +75,7 @@ rel win(board,piece)
 			get(board,line,2,piece)
 ```
 
-It's easy to see if the board is full (aka. every square has been filled by a piece, the game can't go on and may be a draw) by checking that every tile is not _empty_.
+It's easy to see if the board is full (aka. every square has been filled by a piece) by checking that it has no empty tile.
 
 We may also see if a board is won by checking that a full line or column has been filled. We are back to declarative programming and we may read the whole as,
 
@@ -83,6 +83,13 @@ We may also see if a board is won by checking that a full line or column has bee
 It's a win if either,
 There's _some_ column such that every tile in it has a piece,
 There's _some_ line such that every tile in it has a piece,
+```
+
+The same is true for `full`,
+
+```
+It's a full board when,
+Every tile is not empty.
 ```
 
 This leaves checking diagonals.
