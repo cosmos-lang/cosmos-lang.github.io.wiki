@@ -176,6 +176,18 @@ _Logical interpretation_
 
 `if(A) B; <==> (not A) or B`
 
+_Procedural interpretation_
+
+An if-stm will apply the _reif_ optimization if possible. See Optimizations.
+
+Otherwise, the following is true.
+
+`if(A) B else C;` is expanded to `(A and B) or (not A and C)`.
+
+`if(A) B;` is expanded to `(A and B) or (true)`.
+
+An if-stm that's _not_ if-else will also avoid any use of _not_.
+
 Negation-by-delayal
 --
 
@@ -215,5 +227,34 @@ rel non_two(x)
 
 A relation _non_two_ is implemented manually as a negation of _is_two_.
 
+The `when` operator provides a simple expansion. `when(A) B else C;` is expanded to `(A and B) or C`.
+
+```
+when(x=2)
+  y=2
+else
+  non_two(x)
+```
+
+`when` will not attempt any optimizations, so it can be used whenever (1) you want to manually provide the negation, or (2) you want a simple alternative to the `case` as both simply expand to `and/or`.
+
 [1] This is the MU-Prolog approach. _"If a MU-PROLOG program returns some answer, you can be confident that it is correct."_ - An Introduction to MU-PROLOG.
 [2] On the todo list is allowing the user some form of constructive negation and error-checking functions.
+
+Optimizations
+--
+
+The _reif_ or _reified if_ is applied when the condition is a simple equality involving atomic operands[3]. This is done so as to avoid unnecessary use of non-determinism.[4] See `fact` below.
+
+Note that conditions like `x<0`, `x=p()` or `x=t.y` will not work with the optimization.
+
+```
+rel fact(x,y)
+	if(x=0)
+		y=1
+	else
+		y=x*fact(x-1)
+```
+
+[3] This is done so as to work with the original implementation of _reif_.
+[4] See indexing dif/2.
