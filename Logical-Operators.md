@@ -239,14 +239,17 @@ else
 `when` will not attempt any optimizations, so it can be used whenever (1) you want to manually provide the negation, or (2) you want a simple alternative to the `case` as both simply expand to `and/or`.
 
 [1] This is the MU-Prolog approach. _"If a MU-PROLOG program returns some answer, you can be confident that it is correct."_ - An Introduction to MU-PROLOG.
+
 [2] On the todo list is allowing the user some form of constructive negation and error-checking functions.
 
 Optimizations
 --
 
-The _reif_ or _reified if_ is applied when the condition is a simple equality involving atomic operands[3]. This is done so as to avoid unnecessary use of non-determinism.[4] See `fact` below.
+The _reif_ or _reified if_ is applied when the condition is a simple equality involving atomic operands[3]. This is done so as to avoid unnecessary use of non-determinism.[4]
 
-Note that conditions like `x<0`, `x=p()` or `x=t.y` will not work with the optimization.
+Note that conditions like `x<0`, `x=p()` or `x=t.y` will not work with the optimization.[5]
+
+See `fact` below.
 
 ```
 rel fact(x,y)
@@ -256,5 +259,8 @@ rel fact(x,y)
 		y=x*fact(x-1)
 ```
 
-[3] This is done so as to work with the original implementation of _reif_.
+[3] This is done so as to work with the native implementation of _reif_.
+
 [4] See indexing dif/2.
+
+[5] The latter needs to _access_ an element 'y', the former is syntax for `p(x)`.
