@@ -11,6 +11,19 @@ These relations are built-in to the language and don't belong to a module.
 
 **require**
 
+Iteration
+--
+
+Iteration uses a table with the following relations.
+
+**iter.Relation Any Any**
+
+iter(collection, it) turns a collection into an iterable it.
+
+**next.Relation Any Any Any Any Any**
+
+next(it, it2, key, value, i) gets key-value from an iterable it and provides the next iterable it2. i is 0 on an empty collection, otherwise 1. 
+
 Table
 --
 
