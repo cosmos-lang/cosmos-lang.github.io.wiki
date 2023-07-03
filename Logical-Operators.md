@@ -179,11 +179,13 @@ _Logical interpretation_
 Mechanism (Procedural Interpretation)
 --
 
-A straightforward implementation of `if` and `not` akin to the one in procedural or functional languages is available through use of modes (see [[Static-Checks]]). An user may use the `function` mode.
+A straightforward implementation of `if` and `not` akin to the one in procedural or functional languages is available through use of modes (see [[Static-Checks]]).
 
 Therefore, the discussion below concerns the _relational_ use of such operators.
 
-Some additional attention must be taken to their procedural working, when compared to `and/or`.
+Some additional attention must be taken to their working, when compared to `and/or`.
+
+A relational implementation of them in Cosmos is experimental. It's up to change and we may accept suggestions on the matter.
 
 Conditional
 --
@@ -219,14 +221,15 @@ rel fact(x,y)
 Negation
 --
 
-After some testing, we arrived to the following implementation,
-
-1. If the statement is simple inequality, it's reversed, e.g. _not x<=1_ becomes _x>1_ and _not x=1_ becomes _x!=1_.
-2. A compiler error will be given.
+1. If the statement is simple inequality, it's reversed, e.g. `not x<=1` becomes _x>1_ and `not x=1` becomes _x!=1_.
+2. If not, a compiler error will be given.
 
 _Why?_
 
-Issuing a compiler error is often beneficial to the user. A lousy implementation of `not` is often not what the user intended to do. In such cases, an error will avoid possible issues from negation-by-delayal[3]. If the user wants a different approach, this is covered elsewhere. It's likely that, if the user comes from a procedural background, they really intended to use the procedural approach, so once again an error is helpful. Therefore, an error is issued if relational `not` hasn't been fully implemented for a given statement.
+After some testing, we arrived to the following conclusion.
+
+Issuing a compiler error is often beneficial to the user. A lousy implementation of `not` may not do what the user intended it to do. In such cases, an error will avoid possible issues from negation-by-delayal[3]. It's likely that, if the user comes from a procedural background, they really intended to use the procedural approach, so once again an error is helpful. Seeing an error, the user then simply looks for the procedural approach, or whatever approach it is they're looking for.
+Therefore, an error is issued if relational `not` hasn't been fully implemented for a given statement.
 
 [3] The approach used by MU-Prolog. _not p(x)_ is delayed until _x_ is ground.
 
@@ -234,6 +237,8 @@ _"If a MU-PROLOG program returns some answer, you can be confident that it is co
 
 Other
 --
+
+Two alternative approaches to `if` and `not` are given.
 
 _functions_
 
@@ -271,4 +276,4 @@ else
   non_two(x)
 ```
 
-`when` will not attempt any optimizations, so it can be used whenever (1) you want to manually provide the negation, or (2) you want a simple alternative to the `case` as both simply expand to `and/or`.
+`when` will not attempt any optimizations, and is simply a different way of writing `case`, so it can be used whenever you want to manually provide the negation, or none is necessary.
