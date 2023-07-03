@@ -197,7 +197,7 @@ The _reif_ or _reified if_ is applied when the condition is a simple equality wi
 
 `if(A) B else C;` is expanded to `(A and B) or (not A and C)`.
 
-`if(A) B;` is expanded to `(A and B) or (true)`.
+`if(A) B;` is expanded to `(A and B) or (not A)`.
 
 See an explanation on `not` below.
 
