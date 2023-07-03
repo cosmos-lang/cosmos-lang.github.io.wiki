@@ -110,7 +110,7 @@ The above code operates on a similar principle. `(x=1 or x=2)` is encoded by `p(
 
 When examining the program procedurally, we see that a program may go back to an early or-stm to ensure correctness. This is called backtracking and it's said that an or-stm creates a _choice-point_.
 
-# 3. Extra Operators
+# 3. Additional Operators
 
 Operators
 ----
@@ -176,33 +176,68 @@ _Logical interpretation_
 
 `if(A) B; <==> (not A) or B`
 
-_Procedural interpretation_
+Mechanism (Procedural Interpretation)
+--
 
-An if-stm will apply the _reif_ optimization if possible. See Optimizations.
+A straightforward implementation of `if` and `not` akin to the one in procedural or functional languages is available through use of modes (see [[Static-Checks]]). An user may use the `function` mode.
 
-Otherwise, the following is true.
+Therefore, the discussion below concerns the _relational_ use of such operators.
+
+Some additional attention must be taken to their procedural working, when compared to `and/or`.
+
+Conditional
+--
+
+The _reif_ or _reified if_ is applied when the condition is a simple equality with atomic operands. The optimization avoid unnecessary use of non-determinism.[1] As of now,
+
+* A `i=0` or `l=[x]` condition will be optimized. `x<0`, `x=p()` or `x=t.y` will not work with the optimization.[2]
+* Failing that,
 
 `if(A) B else C;` is expanded to `(A and B) or (not A and C)`.
 
 `if(A) B;` is expanded to `(A and B) or (true)`.
 
-An if-stm that's _not_ if-else will also avoid any use of _not_.
+See an explanation on `not` below.
 
-Negation-by-delayal
+[1] See indexing dif/2.
+
+[2] The latter needs to _access_ an element 'y', the former is syntax for `p(x)`.
+
+Optimizations
 --
 
-Although the working of _or/and_ is simple, there's still some debate on the ideal way to implement negation (and consequently conditionals, which make use of them). There's to our knowledge no perfect way to deal with the mechanism of logical negation when its argument is not ground, i.e. fully instantiated. The statement _not p(2)_ is easy to evaluate but _not p(x)_ has to delay evaluation until _x_ is ground and give an empty _true_ (or _unknown_) result.[1] This might change in the future if alternatives show up, otherwise it'll become our implementation.[2]
+See `fact` below.
 
-In summary,
-1. If the statement is simple inequality, it's reversed, e.g. _not x<=1_ becomes _x>1_.
-2. If the statement is akin to _p(x)_, evaluation of _p_ is delayed until _x_ is ground.
-3. In a if-stm, if the condition is simple equality, e.g. _x=1_, the _reified if_ optimization is used. This incidentally avoids any use of _not_.
+```
+rel fact(x,y)
+	if(x=0)
+		y=1
+	else
+		y=x*fact(x-1)
+```
 
-Delaying a statement may at times cause problems, which is why a few alternatives are offered.
+Negation
+--
+
+After some testing, we arrived to the following implementation,
+
+1. If the statement is simple inequality, it's reversed, e.g. _not x<=1_ becomes _x>1_ and _not x=1_ becomes _x!=1_.
+2. A compiler error will be given.
+
+_Why?_
+
+Issuing a compiler error is often beneficial to the user. A lousy implementation of `not` is often not what the user intended to do. In such cases, an error will avoid possible issues from negation-by-delayal[3]. If the user wants a different approach, this is covered elsewhere. It's likely that, if the user comes from a procedural background, they really intended to use the procedural approach, so once again an error is helpful. Therefore, an error is issued if relational `not` hasn't been fully implemented for a given statement.
+
+[3] The approach used by MU-Prolog. _not p(x)_ is delayed until _x_ is ground.
+
+_"If a MU-PROLOG program returns some answer, you can be confident that it is correct."_ - An Introduction to MU-PROLOG.
+
+Other
+--
 
 _functions_
 
-Typically, in a procedural language, the problem is avoided entirely by not allowing non-grounded variables.
+Typically, in a procedural language, the problem is avoided entirely by not allowing non-ground variables. Once again, this is covered by [[modes|Static-Checks]].
 
 ```
 function q(x)
@@ -212,7 +247,7 @@ function q(x)
 q(2)
 ```
 
-In summary, the programmer might encase use of _not_ inside a function (see [[Static-Checks]]). A function will use procedural mechanisms for both _not_ and _if_. The compiler will ideally check if parameters are ground.
+In summary, the programmer might encase use of _not_ inside a function. A function will use procedural mechanisms for both _not_ and _if_. The compiler will ideally check if parameters are ground.
 
 _manual implementation_
 
@@ -237,30 +272,3 @@ else
 ```
 
 `when` will not attempt any optimizations, so it can be used whenever (1) you want to manually provide the negation, or (2) you want a simple alternative to the `case` as both simply expand to `and/or`.
-
-[1] This is the MU-Prolog approach. _"If a MU-PROLOG program returns some answer, you can be confident that it is correct."_ - An Introduction to MU-PROLOG.
-
-[2] On the todo list is allowing the user some form of constructive negation and error-checking functions.
-
-Optimizations
---
-
-The _reif_ or _reified if_ is applied when the condition is a simple equality involving atomic operands[3]. This is done so as to avoid unnecessary use of non-determinism.[4]
-
-Note that conditions like `x<0`, `x=p()` or `x=t.y` will not work with the optimization.[5]
-
-See `fact` below.
-
-```
-rel fact(x,y)
-	if(x=0)
-		y=1
-	else
-		y=x*fact(x-1)
-```
-
-[3] This is done so as to work with the native implementation of _reif_.
-
-[4] See indexing dif/2.
-
-[5] The latter needs to _access_ an element 'y', the former is syntax for `p(x)`.
