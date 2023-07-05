@@ -9,11 +9,13 @@ What do I need to know?
 
 _A program that only makes use of pure relations is pure._
 
-Therefore, one way to make a pure relation is simply by not using any impure ones- such as `I/O`, `throw`, `choose`, `math.random`, etc.
+Therefore, one way to make a pure relation is simply by not using any impure ones.
 
-If `and/or`, `if`, `not`, etc. is used, and it is typed as `rel`, it is.
+They're free to use `and/or`, `if`, `not`, etc. making sure to type it as `rel`. However, they should not use `I/O`, `throw`, `choose`, `math.random`, etc.
 
-The user simply has to avoid using an impure relation. However, this also means a single impure relation might ruin an attempt to do a pure program.
+In summary, the user simply has to avoid using an impure relation. On the other hand, this also means a single impure relation might ruin an attempt to do a pure program.
+
+(An user may want at some point to knowingly abandon the notion of a pure program in order to make a program that has I/O or randomness-they're provided explicitly for that reason. Aside from that, it's unlikely anyone will even stumble upon `choose` if they don't deliberately want to make an impure program. That's also why it's provided.)
 
 How pure is Cosmos?
 --
@@ -30,7 +32,7 @@ Consider the following program,
 
 `t[1] = 2`
 
-If `t` is not instantiated, the result of such a program might be,
+If `t` is not instantiated, the result of evaluating such a program might be,
 
 _(1) Complete,_
 
