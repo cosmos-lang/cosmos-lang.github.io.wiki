@@ -17,6 +17,15 @@ In summary, the user simply has to avoid using an impure relation. On the other 
 
 (An user may want at some point to knowingly abandon the notion of a pure program in order to make a program that has I/O or randomness-they're provided explicitly for that reason. Aside from that, it's unlikely anyone will even stumble upon `choose` if they don't deliberately want to make an impure program. That's also why it's provided.)
 
+Functional Purity
+--
+
+A program that isn't pure in a LP sense is likely to still be pure on a functional sense.
+
+In the functional sense, a pure program is _immutable_.
+
+As long as the user doesn't use I/O, etc. it'll satisfy the definition of a pure functional program. 
+
 How pure is Cosmos?
 --
 
@@ -26,7 +35,7 @@ Unless the programmer decides to use an obviously extraneous relation like _thro
 
 The aim is to increase the standards for purity so that it's drastically better than _oldschool logic programs_. Cosmos is closer to kanren-style than oldschool style.
 
-However, even such a program may not be considered _complete_ when compared to a kanren ideal.
+However, one or other relation may still fail to be _complete_ when compared to a kanren ideal. 
 
 Consider the following program,
 
@@ -48,15 +57,6 @@ It throws an error. The third option is pure on the sense that _t_ cannot be uni
 
 kanren only accepts a perfect (1) option.
 
-As, unlike kanren, Cosmos is a general-purpose language, not a library, cost-performance benefits might be weighted but generally we'll prefer 1-2. The language is also in-development.
+As, unlike kanren, Cosmos is a general-purpose language, not a library, cost-performance benefits might be weighted so that generally we'll prefer 1-2, still, we can't guarantee the complete result every time. This might also happen due to the language being in-development.
 
-In the worst-case, the language could switch to an oldschool approach if that were necessary and it would still suffice its goal as an experimental language; that is, to explore LP. Still, it doesn't seem necessary to do so. 
-
-Functional Purity
---
-
-A program that isn't pure in a LP sense is likely to still be pure on a functional sense.
-
-In the functional sense, a pure program is _immutable_.
-
-As long as the user doesn't use I/O, etc. it'll satisfy the definition of a pure functional program. 
+In the worst-case, if this turns to be prohibitive, the language could switch to an oldschool approach if that were necessary and it would still suffice its goal as an experimental language; that is, to explore LP. Still, it doesn't seem necessary to do so. 
