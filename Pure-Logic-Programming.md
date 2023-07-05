@@ -55,8 +55,6 @@ _(3) An error,_
 
 It throws an error. The third option is pure on the sense that _t_ cannot be uninstantiated. The program warns such a program would be incorrect and the user will make a program where _t_ is instantiated. It's better than a `false` result, for instance. 
 
-kanren only accepts a perfect (1) option.
-
-As, unlike kanren, Cosmos is a general-purpose language, not a library, cost-performance benefits might be weighted so that generally we'll prefer 1-2, still, we can't guarantee the complete result every time. This might also happen due to the language being in-development.
+As, unlike kanren, Cosmos is a general-purpose language, not a library, cost-performance benefits might be weighted in. This means that unlike kanren, we do not guarantee a perfect (1) result every time, although 1-2 is preferable. The language is in-development so that whether we go for either may depend on how it develops, or whatever users deem worth it. 
 
 In the worst-case, if this turns to be prohibitive, the language could switch to an oldschool approach if that were necessary and it would still suffice its goal as an experimental language; that is, to explore LP. Still, it doesn't seem necessary to do so. 
