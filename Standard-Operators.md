@@ -40,14 +40,14 @@ Compiles to `choose`.
 
 **not** (function)
 
-Negation-as-failure. If A fails, `not A` succeeds, otherwise `not A` succeeds.
+Negation-as-failure. If A fails, not A succeeds, otherwise fails.
 
 Impure operators
 --
 
 **once**
 
-If A fails, `once A` fails. Otherwise, succeed once. 
+If A fails, once A fails. Otherwise, succeed once.
 
 **choose**
 
