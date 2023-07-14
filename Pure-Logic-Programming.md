@@ -22,18 +22,23 @@ Functional Purity
 
 A program that isn't pure in a LP sense is likely to still be pure on a functional sense.
 
-In the functional sense, a pure program is _immutable_.
+`For a given input, a function always returns the same output.`
 
-As long as the user doesn't use I/O, etc. it'll satisfy the definition of a pure functional program. 
+```javascript
+> y = double(3)
+| y=6
+```
+
+A pure function `double` always returns 6 given the input 3.
+
+As long as the user doesn't use I/O, etc. they can still satisfy the definition of a pure functional program. 
 
 How pure is Cosmos?
 --
 
-Few relations provided by the libraries are impure, so that being pure is the default.
+Few relations provided by the libraries are impure, so that unless the programmer decides to use an obviously extraneous relation like _throw_, a program will be pure otherwise.
 
-Unless the programmer decides to use an obviously extraneous relation like _throw_, a program will be pure otherwise.
-
-The aim is to increase the standards for purity so that it's drastically better than _oldschool logic programs_. Cosmos is closer to kanren-style than oldschool style.
+Although not perfect, Cosmos is drastically better than _oldschool logic programming_. The user can reasonably try logic programming while only rarely running into an impure construct. It is closer to kanren-style than oldschool style.
 
 However, one or other relation may still fail to be _complete_ when compared to a kanren ideal. 
 
