@@ -31,7 +31,7 @@ The plan of development is roughly,
 * Improve Cosmos(pl). (Fixes, syntax sugar, etc.)
 * Use it as the basis to compile Cosmos(c). This is optional.
 
-Cosmos(pl) is our proof-of-concept compiler that uses Prolog as a host language. This is what's most up-to-date. The compiler being as such is out of convenience. It's not out of question to make a standalone compiler in C. It would depend on whether contributors are interested in and decide that Cosmos(pl) is not enough. They can then move development to Cosmos(c). This uses C/C++ as the host. Incidentally, both use Cosmos for the parser. Therefore, development in Cosmos(pl) also helps Cosmos(c). Doing it any other way would mean using languages that aren't Cosmos(tm).
+Cosmos(pl) is our proof-of-concept compiler that uses Prolog as a host language. This is what's most up-to-date. The compiler being as such is out of convenience. It's not out of question to make a standalone compiler in C. It would depend on whether contributors are interested in and decide that Cosmos(pl) is not enough. They can then move development to Cosmos(c). This uses C/C++ as the host. Incidentally, both use Cosmos for the parser. Therefore, development in Cosmos(pl) also helps Cosmos(c). Why is the parser bootstrapped? Doing it any other way would mean using languages that aren't Cosmos(tm).
 
 Wam
 --
