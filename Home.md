@@ -7,7 +7,7 @@ You may start off by reading the Guide:
 4. [[Composite Data]]
 5. [[Pseudo imperative programming]]
 6. [[Static Checks]]
-6. [[Object-Oriented Programming]]
+6. [[Object‐Oriented Programming]]
 7. [[Docs: Standard Libraries|Standard Libraries]]
 7. [[Docs: Standard Operators|Standard Operators]]
 0. [[Example: a tic tac toe game]]
