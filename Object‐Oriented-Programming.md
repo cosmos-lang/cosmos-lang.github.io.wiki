@@ -18,7 +18,7 @@ Ship={
 
 ship=Object.create(Ship)
 print(ship.y) //1
-shipAfterMoving=dog.move(1,2)
+shipAfterMoving=ship.move(1,2)
 print(shipAfterMoving.y) //2
 ```
 
