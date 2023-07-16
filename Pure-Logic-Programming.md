@@ -33,12 +33,14 @@ A pure function `double` always returns 6 given the input 3.
 
 As long as the user doesn't use I/O, etc. they can still satisfy the definition of a pure functional program. 
 
+Logical purity may be understood as an extension of functional purity. In the case of logical purity, however, multiple outputs may be given. Similarly, different parameters can be used as the input/output parameters.
+
 How pure is Cosmos?
 --
 
 Few relations provided by the libraries are impure, so that unless the programmer decides to use an obviously extraneous relation like _throw_, a program will be pure otherwise.
 
-Although not perfect, Cosmos is drastically better than _oldschool logic programming_. The user can reasonably try logic programming while only rarely running into an impure construct. It is closer to kanren-style than oldschool style.
+Although not perfect, the user can reasonably try logic programming while only rarely running into an impure construct. It is closer to kanren-style than oldschool style.
 
 However, one or other relation may still fail to be _complete_ when compared to a kanren ideal. 
 
@@ -60,6 +62,23 @@ _(3) An error,_
 
 It throws an error. The third option is pure on the sense that _t_ cannot be uninstantiated. The program warns such a program would be incorrect and the user will make a program where _t_ is instantiated. It's better than a `false` result, for instance. 
 
-As, unlike kanren, Cosmos is a general-purpose language, not a library, cost-performance benefits might be weighted in. This means that unlike kanren, we do not guarantee a perfect (1) result every time, although 1-2 is preferable. The language is in-development so that whether we go for either may depend on how it develops, or whatever users deem worth it. 
+As, unlike kanren, Cosmos is a general-purpose language, not a library, cost-performance benefits might be weighted in. This means that unlike kanren, we do not guarantee a perfect (1) result every time, although 1-2 is preferable. The language is in-development so that whether we go for either may even change depending on how it develops, or whatever users deem worth it. 
 
-In the worst-case, if this turns to be prohibitive, the language could switch to an oldschool approach if that were necessary and it would still suffice its goal as an experimental language; that is, to explore LP. Still, it doesn't seem necessary to do so. 
+Cosmos is an experimental language so it seems beneficial to explore pure LP. Although in the worst case we could switch to an oldschool approach, that would bring its downsides.
+
+Why have impure constructs at all?
+--
+
+_I/O_
+
+This is a case of overzealousness or mixed priorities. A declarative programmer may want to forbid any impure construct at all, to the point where a simple `hello world` program cannot be written in it.
+
+`print('hello world')`
+
+In the grand scheme, some amount of I/O for simple programs is so unimportant compared to immutable variables and data structures it's not worth bothering with. If the programmer so much as decides to use a graphical interface, the problem disappears.
+
+_cut_
+
+It may seem odd that constructs like _cut/choose_ are available. Still, consider that a lot of use of LP languages is academical. Not including them would mean our language cannot be used to illustrate such constructs, thus its potential uses decrease.
+
+This is also mixed priorities, and one may compare it to forbidding _goto_ in a procedural language. A reason _goto_ is not used in high-level languages is that higher-level constructs are provided so that it's not necessary to do so. Whether or not such a construct is even provided in a high-level language, it is similarly unimportant.
