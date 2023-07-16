@@ -8,12 +8,13 @@ It was our intent that the programmer does not have to use the paradigm and that
 
 ```javascript
 require('object', Object)
+update=Object.update
 
 Ship={
 	x=1
 	y=1
 	rel move(this,x,y,this2)
-		this2=this+{'x'=x and 'y'=y}
+		update(this,{'x'=x and 'y'=y},this2) //this2=this+{'x'=x and 'y'=y}
 }
 
 ship=Object.create(Ship)
