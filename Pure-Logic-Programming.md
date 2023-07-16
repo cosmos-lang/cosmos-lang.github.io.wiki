@@ -81,4 +81,4 @@ _cut_
 
 It may seem odd that constructs like _cut/choose_ are available. Still, consider that a lot of use of LP languages is academical. Not including them would mean our language cannot be used to illustrate such constructs, thus its potential uses decrease.
 
-This is also mixed priorities, and one may compare it to forbidding _goto_ in a procedural language. A reason _goto_ is not used in high-level languages is that higher-level constructs are provided so that it's not necessary to do so. Whether or not such a construct is even provided in a high-level language, it is similarly unimportant.
+This is also mixed priorities, and one may compare it to forbidding _goto_ in a procedural language. Whether or not _goto_ is available, its usage in high-level languages would be limited simply because higher-level constructs make _goto_ unnecessary. Whether or not such a construct is provided is similarly unimportant. A declarative programmer is simply worrying too much about it.
