@@ -8,22 +8,18 @@ It was our intent that the programmer does not have to use the paradigm and that
 
 ```javascript
 require('object', Object)
-require('table', update)
 
-Dog={
+Ship={
 	x=1
 	y=1
-	rel bark(this)
-		print('bark')
 	rel move(this,x,y,this2)
 		this2=this+{'x'=x and 'y'=y}
 }
 
-dog=Object.create(Dog)
-dog.bark()
-print(dog.y) //1
-dogAfterMoving=dog.move(1,2)
-print(dogAfterMoving.y) //2
+ship=Object.create(Ship)
+print(ship.y) //1
+shipAfterMoving=dog.move(1,2)
+print(shipAfterMoving.y) //2
 ```
 
 The method `Object.create` essentially marks a table as an 'object'. Typically, a parameter `this` or `self` refers to the object itself and is hidden in further calls.
