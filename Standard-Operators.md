@@ -8,14 +8,14 @@ Logic operators
 ```
 if(A) B else C;
 1. A has the form `x=y` and both operands are atomic,
-- It uses the reif optimization, and avoids creating choice-points.
+- It uses the reif optimization to avoid creating choice-points.
 2. 
 - It is expanded to `(A and B) or (not A and C)`.
 ```
 
 ```
 if(A) B;
-- Similar to above. It applies the reif optimization if possible, otherwise expands to `if(A) B else true;`.
+- Similar to above. It applies the reif optimization if possible, otherwise expands to `if(A) B else not A;`.
 ```
 
 **not**
