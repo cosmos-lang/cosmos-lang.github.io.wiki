@@ -62,8 +62,6 @@ _(3) An error,_
 
 It throws an error. The third option is pure on the sense that _t_ cannot be uninstantiated. The program warns such a program would be incorrect and the user will make a program where _t_ is instantiated. It's better than a `false` result, for instance. 
 
-As, unlike kanren, Cosmos is a general-purpose language, not a library, cost-performance benefits might be weighted in. This means that unlike kanren, we do not guarantee a perfect (1) result every time, although 1-2 is preferable.
-
 ```javascript
 > y = math.floor(2.3)
 | y = 2
@@ -71,7 +69,9 @@ As, unlike kanren, Cosmos is a general-purpose language, not a library, cost-per
 | true
 ```
 
-This is another example where delaying the result seems a good compromise between either extremes. 
+As, unlike kanren, Cosmos is a general-purpose language, not a library, cost-performance benefits might be weighted in. This means that unlike kanren, we do not guarantee a perfect 1 result every time, although 1-2 is preferable.
+
+The above is a good example. Although a kanren-style language may prefer to give a more elaborate answer to the problem, it may be enough for a _floor_ function to use the delay approach.
 
 Will Cosmos always stay pursue PLP?
 --
