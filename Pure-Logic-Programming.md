@@ -15,7 +15,7 @@ They're free to use `and/or`, `if`, `not`, etc. making sure to type it as `rel`.
 
 In summary, the user simply has to avoid using an impure relation. On the other hand, this also means a single impure relation might ruin an attempt to do a pure program.
 
-(An user may want at some point to knowingly abandon the notion of a pure program in order to make a program that has I/O or randomness-they're provided explicitly for that reason. Aside from that, it's unlikely anyone will even stumble upon `choose` if they don't deliberately want to make an impure program. That's also why it's provided.)
+An user may want at some point to knowingly abandon the notion of a pure program- functions like `math.random` are provided explicitly for that reason.
 
 Functional Purity
 --
@@ -62,9 +62,25 @@ _(3) An error,_
 
 It throws an error. The third option is pure on the sense that _t_ cannot be uninstantiated. The program warns such a program would be incorrect and the user will make a program where _t_ is instantiated. It's better than a `false` result, for instance. 
 
-As, unlike kanren, Cosmos is a general-purpose language, not a library, cost-performance benefits might be weighted in. This means that unlike kanren, we do not guarantee a perfect (1) result every time, although 1-2 is preferable. The language is in-development so that whether we go for either may even change depending on how it develops, or whatever users deem worth it. 
+As, unlike kanren, Cosmos is a general-purpose language, not a library, cost-performance benefits might be weighted in. This means that unlike kanren, we do not guarantee a perfect (1) result every time, although 1-2 is preferable.
 
-Cosmos is an experimental language so it seems beneficial to explore pure LP. Although in the worst case we could switch to an oldschool approach, that would bring its downsides.
+```javascript
+> y = math.floor(2.3)
+| y = 2
+> 2 = math.floor(x)
+| true
+```
+
+This is another example where delaying the result seems a good compromise between either extremes. 
+
+Will Cosmos always stay pursue PLP?
+--
+
+The language is in-development so that whether we go for either may even change depending on how it develops, or whatever users deem worth it. 
+
+As an early high-level experimental language that doesn't need to maintain backward-compatibility with oldschool logic programming, Cosmos has the perfect opportunity to explore pure LP.
+
+We don't guarantee that we will/won't keep pursuing PLP, however, it seems to be the case. Although in the worst case we could switch to an oldschool approach, that would bring its downsides. 
 
 Why have impure constructs at all?
 --
