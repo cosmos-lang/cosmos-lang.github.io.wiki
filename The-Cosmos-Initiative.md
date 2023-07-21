@@ -15,9 +15,9 @@ A Modern Logic Language
 
 _What would logic programming look like if designed today?_
 
-Cosmos adds modules, higher-order programming, syntax sugar and other features to logic programming.
+You would not be wrong whether you call Cosmos a logic, logic-functional or even multi-paradigm language. It's important to note that paradigms are convenient _labels_. They are simply words that may be of help in describing a language and one should not think they are absolute.
 
-It's important to note that paradigms are convenient _labels_. They are simply words that may be of help in describing a language and clearly not absolute. You would not be wrong whether you call Cosmos a logic, logic-functional or even multi-paradigm language--for us, we prefer to simply call it logic programming.
+For us, we prefer to simply call it logic programming--this is because we use a _relation_ as the main unit and _function_ is a sub-type of it. The idea is that if one were to make a logic language today, it could make use of anything from commonly used syntax sugar, modules and higher-orderness to advances in logic programming itself. As a result we're currently exploring [[Pure Logic Programming]].
 
 Development
 --
@@ -49,7 +49,7 @@ CWam
 
 You'll find Cosmos(c) uses a DSL that we call the _CWam_ (Cosmic Wam).
 
-The CWam is an intermediary language that compiles to low-level WAM instruction.
+The CWam is an intermediary language that compiles to low-level WAM instructions.
 
 `x=Put(Val(1), 2)`
 
