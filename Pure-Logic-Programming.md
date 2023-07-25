@@ -11,9 +11,9 @@ _A program that only makes use of pure relations is pure._
 
 Therefore, one way to make a pure relation is simply by not using any impure ones.
 
-They're free to use `and/or`, `if`, `not`, etc. making sure to type it as `rel`. However, they should not use `I/O`, `throw`, `choose`, `math.random`, etc.
+They user is free to use `and/or`, `if`, `not`, etc. making sure to type it as `rel`. However, they should not use `I/O`, `throw`, `choose`, `math.random`, etc.
 
-In summary, the user simply has to avoid using an impure relation. On the other hand, this also means a single impure relation might ruin an attempt to do a pure program.
+In summary, all you have to do is avoid using an impure relation. On the other hand, this also means a single impure relation might ruin an attempt to do a pure program.
 
 An user may want at some point to knowingly abandon the notion of a pure program- functions like `math.random` are provided explicitly for that reason.
 
