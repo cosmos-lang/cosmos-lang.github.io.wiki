@@ -80,7 +80,7 @@ The language is in-development so that whether we go for either may even change 
 
 As an early high-level experimental language that doesn't need to maintain backward-compatibility with oldschool logic programming, Cosmos has the perfect opportunity to explore pure LP.
 
-We don't guarantee that we will/won't keep pursuing PLP, however, it seems to be the case. Although in the worst case we could switch to an oldschool approach, that would bring its downsides. 
+We don't guarantee that we will/won't keep pursuing PLP, however, it seems to be the case. Although in the worst case we could switch to an oldschool approach, that would bring its downsides. It's also possible that as advances are made in PLP, we incorporate them into the language if possible.
 
 Why have impure constructs at all?
 --
