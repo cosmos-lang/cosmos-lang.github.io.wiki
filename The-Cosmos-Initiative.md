@@ -15,9 +15,9 @@ A Modern Logic Language
 
 _What would logic programming look like if designed today?_
 
-You would not be wrong whether you call Cosmos a logic, logic-functional or even multi-paradigm language. It's important to note that paradigms are convenient _labels_. They are simply words that may be of help in describing a language and one should not think they are absolute.
+Cosmos is designed around the idea is that if one were to make a logic language today, it could make use of anything from commonly used syntax sugar, modules and higher-orderness to advances in logic programming itself (see [[Pure Logic Programming]])--all without having to be bound about backwards-compatibility. 
 
-For us, we prefer to simply call it logic programming--this is because we use a _relation_ as the main unit and _function_ is a sub-type of it. The idea is that if one were to make a logic language today, it could make use of anything from commonly used syntax sugar, modules and higher-orderness to advances in logic programming itself. As a result we're currently exploring [[Pure Logic Programming]].
+Although we tend to call Cosmos a logic programming language--this is because we use a _relation_ as the main unit and _function_ is a sub-type of it you would not be wrong whether you call it a logic, logic-functional or even multi-paradigm language. Paradigms provide convenient labels by which one can describe a language, however, they are they are not absolute. This is specially so for a multi-paradigm language.
 
 Development
 --
