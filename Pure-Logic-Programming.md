@@ -85,16 +85,16 @@ We don't guarantee that we will/won't keep pursuing PLP, however, it seems to be
 Why have impure constructs at all?
 --
 
-_I/O_
+Ultimately, our intention is to facilitate pure programming more than to forbid impure programming.
 
-This is a case of overzealousness or mixed priorities. A declarative programmer may want to forbid any impure construct at all, to the point where a simple `hello world` program cannot be written in it.
+Having immutable variables and data structures go a much longer way toward pure programming than whatever benefit there is in "forbidding" a print statement to the point where a simple `hello world` program cannot be written in it.
 
 `print('hello world')`
 
-In the grand scheme, some amount of I/O for simple programs is so unimportant compared to immutable variables and data structures it's not worth bothering with. If the programmer so much as decides to use a graphical interface, the problem disappears.
+If the programmer so much as decides to use a graphical interface, the problem disappears.
 
 _cut_
 
-It may seem odd that constructs like _cut/choose_ are available. Still, consider that a lot of use of LP languages is academical. Not including them would mean our language cannot be used to illustrate such constructs, thus its potential uses decrease.
+It may seem odd that constructs like _cut_ are available. Still, consider that a lot of use of LP languages is academical. Not including them would mean our language cannot be used to illustrate such constructs, thus its potential uses decrease.
 
-This is also mixed priorities, and one may compare it to forbidding _goto_ in a procedural language. Whether or not _goto_ is available, its usage in high-level languages would be limited simply because higher-level constructs make _goto_ unnecessary. Whether or not such a construct is provided is similarly unimportant. A declarative programmer is simply worrying too much about it.
+This is also mixed priorities, and one may compare it to forbidding _goto_ in a procedural language. Whether or not _goto_ is available, its usage in high-level languages would be limited simply because higher-level constructs make _goto_ unnecessary. Whether or not such a construct is provided is similarly unimportant.
