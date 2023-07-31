@@ -194,7 +194,7 @@ Conditional
 
 The _reif_ or _reified if_ is applied when the condition is a simple equality with atomic operands. The optimization avoid unnecessary use of non-determinism.[1] As of now,
 
-* A `i=0` or `l=[x]` condition will be optimized. `x<0`, `x=p()` or `x=t.y` will not work with the optimization.[2]
+* A `i=0`, `x=t.y` or `l=[x]` condition will be optimized. `x<0` or `x=p()` may not work with the optimization.[2]
 * Failing that,
 
 `if(A) B else C;` is expanded to `(A and B) or (not A and C)`.
@@ -231,6 +231,7 @@ _Why?_
 After some testing, we arrived to the following conclusion.
 
 Issuing a compiler error is often beneficial to the user. A lousy implementation of `not` may not do what the user intended it to do. In such cases, an error will avoid possible issues from negation-by-delayal[3]. It's likely that, if the user comes from a procedural background, they really intended to use the procedural approach, so once again an error is helpful. Seeing an error, the user then simply looks for the procedural approach, or whatever approach it is they're looking for.
+
 Therefore, an error is issued if relational `not` hasn't been fully implemented for a given statement.
 
 [3] The approach used by MU-Prolog. _not p(x)_ is delayed until _x_ is ground. _"If a MU-PROLOG program returns some answer, you can be confident that it is correct."_ - An Introduction to MU-PROLOG.
@@ -238,11 +239,9 @@ Therefore, an error is issued if relational `not` hasn't been fully implemented 
 Other
 --
 
-Two alternative approaches to `if` and `not` are given.
-
 _functions_
 
-Typically, in a procedural language, the problem is avoided entirely by not allowing non-ground variables. Once again, this is covered by [[modes|Static-Checks]].
+Typically, in a procedural language, a straightforward implementation of `not/if` is possible by not allowing non-ground variables. Once again, this is covered by [[modes|Static-Checks]].
 
 ```
 function q(x)
