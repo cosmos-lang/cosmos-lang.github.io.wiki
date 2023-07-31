@@ -1,11 +1,28 @@
 # 1. Statements
 
+Logical and procedural interpretation
+--
+
+Statements may be said to have a logical and a procedural interpretation. The latter describes how our program is _run_ as it's evaluated by an interpreter, aka the machine-based explanation. 
+
+The programmer may determine a statement such as `x=1 and x=2` to be _false_ simply because it's mathematically inconsistent; this is the logical/declarative interpretation.
+
+_Logic/declarative interpretation_
+
+A and B: Both A and B are true.
+
+A or B: Either A, B or both are true.
+
+_Procedural interpretation_
+
+A and B: A and B are both evaluated, in sequence.
+
+A or B: A is evaluated. If that fails, B is evaluated.
+
 # 2. Operators
 
 and/or
 ---
-
-In a logic language, these operators are more important than they may first seem. They are not only logical operators, they describe the flow of a logic language.
 
 ```js
 > x=1 and 2=y
@@ -15,16 +32,20 @@ In a logic language, these operators are more important than they may first seem
 | x = 2
 ```
 
-But more than that, OR introduces non-determinism to the language. The interpreter may give more than one "answer" for statements joined by OR.
+As said before, `and/or` controls the order of evaluation and consequently the flow of the language.
 
-As long as a valid interpretation for the statements holds, the interpreter will reply with an "answer".
+* `and` evaluates statements sequentially. If any statement is found to be `false`, evaluation fails.
+* On the other hand, `or` will only fail if all statements are found to be `false`. 
 
-(It may be said that these operators are short-circuiting, since the second statement of OR/AND may not be evaluated if the first is sufficient to determine the truth value.)
+But more than that, `or` introduces non-determinism to the language. A statement such as `x=1 or 2=x` may be said to be non-deterministic in that when presented to the interpreter, it may give multiple "answers".
+
+It may be said to be short-circuiting in that if the user doesn't ask for all answers, the second statement may not need to be evaluated at all. 
 
 Case statements
 ---
 
-Because _and_ and _or_ are so important, they can also be written using _case_ or its alias _cond_ with the same meaning.
+A case statement is simple shorthand to and/or. It can also be written as _cond_.
+
 ```js
 //this is equivalent to ...
 //(x=1 and y=1) or 2=y
@@ -64,25 +85,6 @@ rel p(x)
 ```
 
 We've not made the code for our relation _p_ yet; therefore we use the statement otherwise redundant _true_ as a placeholder.
-
-Logical and procedural interpretation
---
-
-Statements may be said to have a logical and a procedural interpretation. The latter describes how our program is _run_ as it's evaluated by an interpreter, aka the machine-based explanation. 
-
-The programmer may determine a statement such as `x=1 and x=2` to be _false_ simply because it's mathematically inconsistent; this is the logical/declarative interpretation.
-
-_Logic/declarative interpretation_
-
-A and B: Both A and B are true.
-
-A or B: Either A, B or both are true.
-
-_Procedural interpretation_
-
-A and B: A and B are both evaluated, in sequence.
-
-A or B: A is evaluated. If that fails, B is evaluated.
 
 A more complicated example
 --
@@ -231,9 +233,7 @@ After some testing, we arrived to the following conclusion.
 Issuing a compiler error is often beneficial to the user. A lousy implementation of `not` may not do what the user intended it to do. In such cases, an error will avoid possible issues from negation-by-delayal[3]. It's likely that, if the user comes from a procedural background, they really intended to use the procedural approach, so once again an error is helpful. Seeing an error, the user then simply looks for the procedural approach, or whatever approach it is they're looking for.
 Therefore, an error is issued if relational `not` hasn't been fully implemented for a given statement.
 
-[3] The approach used by MU-Prolog. _not p(x)_ is delayed until _x_ is ground.
-
-_"If a MU-PROLOG program returns some answer, you can be confident that it is correct."_ - An Introduction to MU-PROLOG.
+[3] The approach used by MU-Prolog. _not p(x)_ is delayed until _x_ is ground. _"If a MU-PROLOG program returns some answer, you can be confident that it is correct."_ - An Introduction to MU-PROLOG.
 
 Other
 --
