@@ -24,3 +24,16 @@ print(shipAfterMoving.y) //2
 ```
 
 The method `Object.create` essentially marks a table as an 'object'. Typically, a parameter `this` or `self` refers to the object itself and is hidden in further calls.
+
+The Intuition
+--
+
+Much like logic programming, object-oriented programming is often accompanied by an intuition. There's something the code tries to represent and a mechanical approach by which it does so.
+
+`ship=Object.create(Ship)`
+
+A ship is created with the _create_ relation. This ship is modeled after a class or prototype Ship.
+
+In classical OOP, the class represents an ideal ship. This corresponds to our table _Ship_ and it may be said that our variable _ship_ is an instance of _Ship_. Different ships may deviate from this ideal ship-they may have different properties.
+
+In modeling the ship, we decided on its related properties--namely, its _x_ and _y_ coordinates indicating its position, and associated methods--a _move_ relation that may represent the ship sailing.
