@@ -34,6 +34,6 @@ Much like logic programming, object-oriented programming is often accompanied by
 
 A ship is created with the _create_ relation. This ship is modeled after a class or prototype Ship.
 
-In classical OOP, the class represents an ideal ship. This corresponds to our table _Ship_ and it may be said that our variable _ship_ is an instance of _Ship_. Different ships may deviate from this ideal ship-they may have different properties.
+The class represents an ideal ship. It may be said that our variable _ship_ is an instance of _Ship_.
 
-In modeling the ship, we decided on its related properties--namely, its _x_ and _y_ coordinates indicating its position, and associated methods--a _move_ relation that may represent the ship sailing.
+In modeling the ship, we decided on its related properties--namely, its _x_ and _y_ coordinates indicating its position, and associated methods--a _move_ relation that changes its coordinates. A ship given may have different properties so that it deviates from the ideal ship.
