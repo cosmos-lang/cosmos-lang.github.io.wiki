@@ -42,7 +42,7 @@ _init i_: the initial value of the variable.
 
 _next i_: the value it'll hold in the next loop or iteration.
 
-The term _i_ by itself is the final value of the variable.
+When inside the loop, the term _i_ by itself is the current value. Outside, it is the final value of the variable.
 
 In our example, the variable is continually increased, meaning that the condition eventually stops holding.
 
