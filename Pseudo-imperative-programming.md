@@ -34,7 +34,7 @@ The condition A is tried; if it holds, execution proceeds to the code in B, if n
 Temporal variables
 --
 
-For lack of a better term, let's call _i_ a temporal variable. It's fitting, if we think of it as a variable for which the value changes over time. 
+We'd like to call our indexing variable `i` a _temporal variable_, for lack of a better term, so as to give it a better declarative reading. In this reading, a temporal variable is a variable for which the value changes over time. 
 
 These expressions are relevant for a temporal variable.
 
@@ -44,7 +44,7 @@ _next i_: the value it'll hold in the next loop or iteration.
 
 The term _i_ by itself is the final value of the variable.
 
-In our example, the variable is increased each time, meaning that the condition eventually stops holding.
+In our example, the variable is continually increased, meaning that the condition eventually stops holding.
 
 for
 ---
