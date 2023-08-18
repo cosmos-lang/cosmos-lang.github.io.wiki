@@ -34,7 +34,7 @@ The condition A is tried; if it holds, execution proceeds to the code in B, if n
 Temporal variables
 --
 
-We'd like to call our indexing variable `i` a _temporal variable_, for lack of a better term, so as to give it a better declarative reading. In this reading, a temporal variable is a variable for which the value changes over time. 
+We'd like to call our indexing variable _i_ a _temporal variable_, for lack of a better term, so as to give it a better declarative reading. In this reading, a temporal variable is a variable for which the value changes over time. 
 
 These expressions are relevant for a temporal variable.
 
