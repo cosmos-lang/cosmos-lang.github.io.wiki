@@ -64,4 +64,50 @@ Therefore, we propose a few simple changes.
 Both pure and impure programming
 ---
 
+### Pure logic programming
+
+A syntax for constraint arithmetic has already been proposed.
+
+`{X=1+Y}`
+
+We find this acceptable. Therefore, we simply extend it to other constraint systems,
+
+`fd:{X=1+Y}`
+
+It's easy to switch from a constraint system to the other. This uses the constraint system for finite domains, i.e. integers.
+
+`is:{X=1+Y}`
+
+Finally, the _is_ module changes it back to regular ISO arithmetic.
+
+### Low-level (impure)
+
+LogicScript also offers sugar intended for low-level (impure) programming.
+
+```
+case:
+p(x) <- var(X), do_this.
+p(x) <- is_list(X), do_this.
+p(x) <- is_assoc(X), do_this.
+```
+
+This compiles to,
+
+```
+p(x) :- var(X), !, do_this.
+p(x) :- is_list(X), !, do_this.
+p(x) :- is_assoc(X), !, do_this.
+```
+
+This is a typical pattern where one uses the `!` operator to select on type. It's akin to a switch-case pattern. Often, it's first tested whether the argument is a variable.
+
+Prolog programming often involves low-level (impure) programming. These sometimes involve a pattern, in which case they can be shortened. 
+
+```
+delay(X):
+p(X) <- is_list(X), do_this.
+p(X) <- is_assoc(X), do_this.
+```
+
+Other directives are possible. _delay_ waits until the variable is ground before calling the predicate. This is a more high-level approach.
 
