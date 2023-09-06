@@ -36,7 +36,7 @@ A common intuition in object-oriented programming is to say a _class_ represents
 
 While the concept of a Ship is unchangeable, individual ships can change and hold distinct properties. 
 
-![Untitled Diagram drawio](https://github.com/cosmos-lang/cosmos-lang.github.io/assets/109587668/92e82d88-c121-4aa5-a38d-cbafee7f2fd8)
+![Untitled Diagram](https://github.com/cosmos-lang/cosmos-lang.github.io/assets/109587668/04bdb829-ac65-4ebf-8ffe-7fce8250db55)
 
 A given ship may deviate from the ideal ship as well as other ships. An object _ship1_ may be in a different position than _ship2_.
 
@@ -48,12 +48,14 @@ A ship is then created using the _create_ relation. _Ship_ may be called its cla
 
 _Procedural Interpretation_
 
-It's common in prototype-based programming to simply use a _table_ or similar data-structure for the object and/or classes. What happens then is,
+It's common in prototype-based programming to simply use a _table_ or similar data-structure for the object and/or classes[1]. What happens then is,
 
 1. `create` makes a new table `ship`.
 2. The table `ship` is marked as an "object". 
 3. `Ship` is established as the prototype of `ship`.
 4. If the programmer tries to access a property of an object, it first looks in the object itself, and if it's not found, it looks into its prototype.
+5. The first parameter of an object call is hidden, hence `ship2=ship.move(ship,1,2)` is shortened to `ship2=ship.move(1,2)`.
 
-In our example, `shipAfterMoving.y` is immediately found to be 2. However, `ship.move` and `ship.y` require lookup as `move` and `y` only exist in the prototype.
+In our example, `shipAfterMoving.y` is immediately found to be 2. However, `ship.move` requires lookup as `move` only exists in the prototype.
 
+[1] Thus, classes don't technically exist. What we have is objects that may be described as "class-like". See _Self: The Power of Simplicity_.
