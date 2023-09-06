@@ -25,15 +25,35 @@ print(shipAfterMoving.y) //2
 
 The method `Object.create` essentially marks a table as an 'object'. Typically, a parameter `this` or `self` refers to the object itself and is hidden in further calls.
 
-The Intuition
+Creating an Object
 --
 
 Much like logic programming, object-oriented programming is often accompanied by an intuition. There's something the code tries to represent and a mechanical approach by which it does so.
 
+_Intuition_
+
+A common intuition in object-oriented programming is to say a _class_ represents the ideal concept of a ship while _objects_ make up individual ships. 
+
+While the concept of a Ship is unchangeable, individual ships can change and hold distinct properties. 
+
+![Untitled Diagram drawio](https://github.com/cosmos-lang/cosmos-lang.github.io/assets/109587668/92e82d88-c121-4aa5-a38d-cbafee7f2fd8)
+
+A given ship may deviate from the ideal ship as well as other ships. An object _ship1_ may be in a different position than _ship2_.
+
+In modeling our class, we decided on its related properties--namely, _x_ and _y_ coordinates indicating its position, and associated methods--a _move_ relation that changes its coordinates. A ship is able to move through the oceans. 
+
 `ship=Object.create(Ship)`
 
-A ship is created with the _create_ relation. This ship is modeled after a class or prototype Ship.
+A ship is then created using the _create_ relation. _Ship_ may be called its class or prototype.
 
-The class represents an ideal ship. It may be said that our variable _ship_ is an instance of _Ship_.
+_Procedural Interpretation_
 
-In modeling the ship, we decided on its related properties--namely, its _x_ and _y_ coordinates indicating its position, and associated methods--a _move_ relation that changes its coordinates. A ship given may have different properties so that it deviates from the ideal ship.
+It's common in prototype-based programming to simply use a _table_ or similar data-structure for the object and/or classes. What happens then is,
+
+1. `create` makes a new table `ship`.
+2. The table `ship` is marked as an "object". 
+3. `Ship` is established as the prototype of `ship`.
+4. If the programmer tries to access a property of an object, it first looks in the object itself, and if it's not found, it looks into its prototype.
+
+In our example, `shipAfterMoving.y` is immediately found to be 2. However, `ship.move` and `ship.y` require lookup as `move` and `y` only exist in the prototype.
+
